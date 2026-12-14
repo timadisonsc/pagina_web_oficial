@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
 import { StageCard } from "@/components/StageCard";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: `Academia | ${site.name}`,
     description:
       "Un camino formativo por etapas, con objetivos claros y acompañamiento cercano.",
-    images: [{ url: images.academia, width: 1600, height: 1200, alt: site.name }],
+    images: [{ url: images.academia, width: 1080, height: 810, alt: site.name }],
   },
 };
 
@@ -26,12 +26,13 @@ export default function AcademiaPage() {
     <>
       <section className="page-hero">
         <div className="page-hero-media">
-          <Image
-            src={images.academia}
+          <ResponsivePicture
+            desktopSrc={images.academia}
+            mobileSrc={images.academiaMobile}
             alt="Entrenador de Madison SC reunido con sus jugadores en la cancha"
-            fill
             priority
-            sizes="100vw"
+            desktopSizes="100vw"
+            mobileSizes="130vw"
           />
         </div>
         <div className="page-hero-content">

@@ -52,6 +52,7 @@ export type GalleryItem = {
 export type SocialLinks = {
   instagram: string | null;
   facebook: string | null;
+  tiktok: string | null;
   youtube: string | null;
 };
 
@@ -82,9 +83,10 @@ export const contact = {
   // TODO: horarios oficiales de atención y entrenamientos.
   schedule: "Horarios pendientes de confirmar",
   social: {
-    instagram: null,
-    facebook: null,
-    youtube: null,
+    instagram: "https://www.instagram.com/madisonsc_ec/",
+    facebook: "https://www.facebook.com/Madisonsportingclub20/",
+    tiktok: "https://www.tiktok.com/@madisonsc_ec",
+    youtube: "https://www.youtube.com/channel/UCsJA7PIZqtSDATxdLXr5zGg",
   } satisfies SocialLinks,
 } as const;
 
@@ -98,13 +100,23 @@ export const images = {
   logo: "/images/madison-logo.png",
   og: "/images/og-image.jpg",
   hero: "/images/hero.jpg",
+  heroMobile: "/images/hero-mobile.jpg",
   statement: "/images/statement.jpg",
+  statementMobile: "/images/statement-mobile.jpg",
   club: "/images/club-identidad.jpg",
+  clubMobile: "/images/club-identidad-mobile.jpg",
+  clubHistory: "/images/club-historia.jpg",
   academia: "/images/academia-portada.jpg",
+  academiaMobile: "/images/academia-portada-mobile.jpg",
   formacion: "/images/academia-formacion.jpg",
   desarrollo: "/images/academia-desarrollo.jpg",
   competencia: "/images/academia-competencia.jpg",
+  noticiasHero: "/images/noticias-hero.jpg",
+  noticiasHeroMobile: "/images/noticias-hero-mobile.jpg",
+  galeriaHero: "/images/galeria-hero.jpg",
+  galeriaHeroMobile: "/images/galeria-hero-mobile.jpg",
   contacto: "/images/contacto.jpg",
+  contactoMobile: "/images/contacto-mobile.jpg",
 } as const;
 
 export const nav: NavItem[] = [

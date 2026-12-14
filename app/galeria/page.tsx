@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { SectionKicker } from "@/components/SectionKicker";
-import { gallery, pages, site } from "@/lib/content";
+import { gallery, images, pages, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Galería",
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     description: "Momentos de Madison Sporting Club dentro y fuera de la cancha.",
     images: [
       {
-        url: gallery[0].src,
-        width: 1200,
-        height: 1600,
-        alt: gallery[0].alt,
+        url: images.galeriaHero,
+        width: 1920,
+        height: 1080,
+        alt: "Momentos de Madison Sporting Club en acción",
       },
     ],
   },
@@ -31,12 +31,13 @@ export default function GaleriaPage() {
     <>
       <section className="page-hero">
         <div className="page-hero-media">
-          <Image
-            src={gallery[0].src}
-            alt={gallery[0].alt}
-            fill
+          <ResponsivePicture
+            desktopSrc={images.galeriaHero}
+            mobileSrc={images.galeriaHeroMobile}
+            alt="Momentos de Madison Sporting Club en acción"
             priority
-            sizes="100vw"
+            desktopSizes="100vw"
+            mobileSizes="130vw"
           />
         </div>
         <div className="page-hero-content">

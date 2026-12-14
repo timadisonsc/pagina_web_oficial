@@ -79,7 +79,8 @@ export default async function NoticiaPage({ params }: NoticiaPageProps) {
             alt={item.imageAlt}
             fill
             priority
-            sizes="(max-width: 900px) 100vw, 900px"
+            quality={90}
+            sizes="(max-width: 1000px) 100vw, 1000px"
           />
         </div>
 

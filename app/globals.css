@@ -42,6 +42,14 @@ svg {
   max-width: 100%;
 }
 
+.responsive-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 h1,
 h2,
 h3,
@@ -1045,7 +1053,7 @@ p em {
 }
 
 .gallery-item.is-portrait {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
 }
 
 .gallery-item.is-landscape {
@@ -1668,6 +1676,70 @@ p em {
   line-height: 1.7;
 }
 
+.contact-socials {
+  margin-top: clamp(42px, 6vw, 64px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--light-line);
+}
+
+.contact-socials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.social-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--light-line);
+  background: var(--light);
+  color: var(--black);
+  transition: border-color 0.2s, transform 0.2s var(--ease), background 0.2s;
+}
+
+.social-pill:hover {
+  border-color: var(--gold);
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.social-pill-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--gold);
+  flex: none;
+}
+
+.social-pill-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.social-pill-text b {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.social-pill-text small {
+  margin-top: 4px;
+  color: #666;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ------------------------------------------------------------------ */
 /* Noticia                                                             */
 /* ------------------------------------------------------------------ */
@@ -1913,14 +1985,15 @@ p em {
 
 .socials {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
 .socials a {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
   color: #ccc;
@@ -2045,6 +2118,10 @@ p em {
   }
 
   .contact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-socials-grid {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -2212,7 +2289,7 @@ p em {
   }
 
   .hero-img {
-    object-position: 62% center;
+    object-position: center 35%;
   }
 
   .hero-media::after {
@@ -2455,6 +2532,10 @@ p em {
   .steps-list {
     grid-template-columns: 1fr;
     gap: 26px;
+  }
+
+  .contact-socials-grid {
+    grid-template-columns: 1fr;
   }
 
   .article {

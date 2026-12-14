@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
@@ -7,11 +6,13 @@ import { ContactCta } from "@/components/ContactCta";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsCard } from "@/components/NewsCard";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
 import { ValueCard } from "@/components/ValueCard";
 import {
   academia,
+  contact,
   gallery,
   hero,
   images,
@@ -37,6 +38,10 @@ export const metadata: Metadata = {
   },
 };
 
+const sameAs = Object.values(contact.social).filter(
+  (url): url is string => url !== null,
+);
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SportsClub",
@@ -44,6 +49,7 @@ const jsonLd = {
   description: site.description,
   url: site.url,
   logo: `${site.url}${images.logo}`,
+  ...(sameAs.length > 0 ? { sameAs } : {}),
   address: {
     "@type": "PostalAddress",
     addressLocality: site.city,
@@ -58,12 +64,13 @@ export default function HomePage() {
 
       <section className="hero">
         <div className="hero-media">
-          <Image
-            src={images.hero}
+          <ResponsivePicture
+            desktopSrc={images.hero}
+            mobileSrc={images.heroMobile}
             alt="Equipo de Madison Sporting Club reunido en la cancha"
-            fill
             priority
-            sizes="100vw"
+            desktopSizes="100vw"
+            mobileSizes="145vw"
             className="hero-img"
           />
         </div>
@@ -158,11 +165,12 @@ export default function HomePage() {
 
       <section className="academy-teaser">
         <div className="academy-media">
-          <Image
-            src={images.academia}
+          <ResponsivePicture
+            desktopSrc={images.academia}
+            mobileSrc={images.academiaMobile}
             alt="Entrenador de Madison SC reunido con sus jugadores en la cancha"
-            fill
-            sizes="(max-width: 900px) 100vw, 50vw"
+            desktopSizes="(max-width: 1000px) 100vw, 50vw"
+            mobileSizes="125vw"
           />
         </div>
         <div className="academy-content">
@@ -214,11 +222,12 @@ export default function HomePage() {
 
       <section className="statement">
         <div className="statement-media" aria-hidden="true">
-          <Image
-            src={images.statement}
+          <ResponsivePicture
+            desktopSrc={images.statement}
+            mobileSrc={images.statementMobile}
             alt=""
-            fill
-            sizes="100vw"
+            desktopSizes="100vw"
+            mobileSizes="125vw"
             className="statement-img"
           />
         </div>

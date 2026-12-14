@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
 import { ValueCard } from "@/components/ValueCard";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     title: `El club | ${site.name}`,
     description:
       "Identidad, valores y compromiso de Madison Sporting Club.",
-    images: [{ url: images.club, width: 1600, height: 1200, alt: site.name }],
+    images: [{ url: images.club, width: 1122, height: 842, alt: site.name }],
   },
 };
 
@@ -26,12 +27,13 @@ export default function ClubPage() {
     <>
       <section className="page-hero">
         <div className="page-hero-media">
-          <Image
-            src={images.club}
+          <ResponsivePicture
+            desktopSrc={images.club}
+            mobileSrc={images.clubMobile}
             alt="Jugadores de Madison SC caminando juntos en la cancha"
-            fill
             priority
-            sizes="100vw"
+            desktopSizes="100vw"
+            mobileSizes="130vw"
           />
         </div>
         <div className="page-hero-content">
@@ -69,10 +71,11 @@ export default function ClubPage() {
       <section className="section split-section">
         <Reveal className="split-media">
           <Image
-            src={images.statement}
+            src={images.clubHistory}
             alt="Equipo de Madison SC reunido al atardecer"
             fill
-            sizes="(max-width: 900px) 100vw, 50vw"
+            quality={90}
+            sizes="(max-width: 1000px) 100vw, 50vw"
           />
         </Reveal>
         <Reveal className="split-content" delay={0.1}>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
 import { NewsCard } from "@/components/NewsCard";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
-import { news, pages, site } from "@/lib/content";
+import { images, news, pages, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Noticias",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: news[0].image,
-        width: 1200,
-        height: 900,
+        width: 1600,
+        height: 1200,
         alt: news[0].imageAlt,
       },
     ],
@@ -33,12 +33,13 @@ export default function NoticiasPage() {
     <>
       <section className="page-hero">
         <div className="page-hero-media">
-          <Image
-            src={news[0].image}
+          <ResponsivePicture
+            desktopSrc={images.noticiasHero}
+            mobileSrc={images.noticiasHeroMobile}
             alt={news[0].imageAlt}
-            fill
             priority
-            sizes="100vw"
+            desktopSizes="100vw"
+            mobileSizes="130vw"
           />
         </div>
         <div className="page-hero-content">

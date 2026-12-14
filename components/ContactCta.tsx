@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { contactPage, images, whatsappUrl } from "@/lib/content";
 import { AccentTitle } from "./AccentTitle";
+import { ResponsivePicture } from "./ResponsivePicture";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 type ContactCtaProps = {
@@ -15,11 +15,12 @@ export function ContactCta({
   return (
     <section className="cta-band">
       <div className="cta-media" aria-hidden="true">
-        <Image
-          src={images.contacto}
+        <ResponsivePicture
+          desktopSrc={images.contacto}
+          mobileSrc={images.contactoMobile}
           alt=""
-          fill
-          sizes="100vw"
+          desktopSizes="(max-width: 760px) 120vw, 60vw"
+          mobileSizes="125vw"
           className="cta-img"
         />
       </div>

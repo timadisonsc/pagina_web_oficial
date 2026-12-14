@@ -14,7 +14,7 @@ function isActivePath(pathname: string, href: string): boolean {
 }
 
 export function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -36,12 +36,13 @@ export function Header() {
       if (event.key === "Escape") setMenuOpen(false);
     };
 
+    const previousOverflow = document.body.style.overflow;
     window.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
 
@@ -52,8 +53,9 @@ export function Header() {
           <Image
             src={images.logo}
             alt="Escudo de Madison Sporting Club"
-            width={52}
-            height={76}
+            width={40}
+            height={60}
+            quality={95}
             priority
           />
           <span>

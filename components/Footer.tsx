@@ -1,20 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ComponentType } from "react";
 import { ArrowUpRight, Facebook, Instagram, Youtube } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { contact, images, nav, site, whatsappUrl } from "@/lib/content";
+import { TikTokIcon } from "./TikTokIcon";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+
+type SocialIconComponent = ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
 
 type SocialItem = {
   label: string;
   href: string | null;
-  Icon: LucideIcon;
+  Icon: SocialIconComponent;
 };
 
 const socialItems: SocialItem[] = [
-  { label: "Instagram", href: contact.social.instagram, Icon: Instagram },
-  { label: "Facebook", href: contact.social.facebook, Icon: Facebook },
-  { label: "YouTube", href: contact.social.youtube, Icon: Youtube },
+  { label: "Instagram de Madison SC", href: contact.social.instagram, Icon: Instagram },
+  { label: "Facebook de Madison SC", href: contact.social.facebook, Icon: Facebook },
+  { label: "TikTok de Madison SC", href: contact.social.tiktok, Icon: TikTokIcon },
+  { label: "YouTube de Madison SC", href: contact.social.youtube, Icon: Youtube },
 ];
 
 export function Footer() {
@@ -30,8 +34,9 @@ export function Footer() {
           <Image
             src={images.logo}
             alt="Escudo de Madison Sporting Club"
-            width={66}
-            height={98}
+            width={55}
+            height={82}
+            quality={95}
           />
           <span>
             <b>MADISON</b>
@@ -92,7 +97,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={label}
                 >
-                  <Icon aria-hidden="true" />
+                  <Icon aria-hidden={true} />
                 </a>
               ))}
             </div>

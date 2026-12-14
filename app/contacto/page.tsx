@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Clock, MapPin } from "lucide-react";
+import type { ComponentType } from "react";
+import { ArrowUpRight, Clock, Facebook, Instagram, MapPin, Youtube } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { SectionKicker } from "@/components/SectionKicker";
+import { TikTokIcon } from "@/components/TikTokIcon";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import {
   contact,
@@ -12,6 +14,40 @@ import {
   site,
   whatsappUrl,
 } from "@/lib/content";
+
+type SocialCardItem = {
+  name: string;
+  handle: string;
+  href: string | null;
+  Icon: ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
+};
+
+const socialChannels: SocialCardItem[] = [
+  {
+    name: "Instagram",
+    handle: "@madisonsc_ec",
+    href: contact.social.instagram,
+    Icon: Instagram,
+  },
+  {
+    name: "Facebook",
+    handle: "Madison Sporting Club",
+    href: contact.social.facebook,
+    Icon: Facebook,
+  },
+  {
+    name: "TikTok",
+    handle: "@madisonsc_ec",
+    href: contact.social.tiktok,
+    Icon: TikTokIcon,
+  },
+  {
+    name: "YouTube",
+    handle: "Madison SC",
+    href: contact.social.youtube,
+    Icon: Youtube,
+  },
+];
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -23,21 +59,26 @@ export const metadata: Metadata = {
     title: `Contacto | ${site.name}`,
     description:
       "Escríbenos por WhatsApp y te respondemos directamente.",
-    images: [{ url: images.contacto, width: 1600, height: 900, alt: site.name }],
+    images: [{ url: images.contacto, width: 1080, height: 608, alt: site.name }],
   },
 };
 
 export default function ContactoPage() {
+  const activeChannels = socialChannels.filter(
+    (item): item is SocialCardItem & { href: string } => item.href !== null,
+  );
+
   return (
     <>
       <section className="page-hero">
         <div className="page-hero-media">
-          <Image
-            src={images.contacto}
+          <ResponsivePicture
+            desktopSrc={images.contacto}
+            mobileSrc={images.contactoMobile}
             alt="Equipo de Madison SC reunido con su entrenador en la cancha"
-            fill
             priority
-            sizes="100vw"
+            desktopSizes="100vw"
+            mobileSizes="130vw"
           />
         </div>
         <div className="page-hero-content">
@@ -130,9 +171,32 @@ export default function ContactoPage() {
           ))}
         </ol>
 
-        <p className="muted-note">
-          TODO: confirmar redes sociales oficiales del club.
-        </p>
+        {activeChannels.length > 0 && (
+          <div className="contact-socials">
+            <p className="overline">Redes oficiales</p>
+            <div className="contact-socials-grid">
+              {activeChannels.map(({ name, handle, href, Icon }) => (
+                <a
+                  key={name}
+                  className="social-pill"
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Seguir a Madison Sporting Club en ${name}`}
+                >
+                  <span className="social-pill-icon">
+                    <Icon size={18} aria-hidden={true} />
+                  </span>
+                  <span className="social-pill-text">
+                    <b>{name}</b>
+                    <small>{handle}</small>
+                  </span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     </>
   );

@@ -21,7 +21,8 @@ export function NewsCard({ item, index }: NewsCardProps) {
             src={item.image}
             alt={item.imageAlt}
             fill
-            sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            quality={90}
+            sizes="(max-width: 760px) 100vw, (max-width: 1000px) 50vw, 34vw"
           />
           <span className="news-tag">{item.category}</span>
           {typeof index === "number" && (

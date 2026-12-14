@@ -18,7 +18,8 @@ export function StageCard({ stage, index, reverse = false }: StageCardProps) {
           src={stage.image}
           alt={stage.imageAlt}
           fill
-          sizes="(max-width: 900px) 100vw, 50vw"
+          quality={90}
+          sizes="(max-width: 1000px) 100vw, 50vw"
         />
         <span className="stage-tag">{stage.tag}</span>
       </div>

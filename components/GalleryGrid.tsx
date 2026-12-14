@@ -14,10 +14,14 @@ export function GalleryGrid({ items }: GalleryGridProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [dialogElement, setDialogElement] = useState<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const reduceMotion = useReducedMotion();
   const isOpen = activeIndex !== null;
 
-  const close = useCallback(() => setActiveIndex(null), []);
+  const close = useCallback(() => {
+    setActiveIndex(null);
+    window.setTimeout(() => lastTriggerRef.current?.focus(), 0);
+  }, []);
 
   const goTo = useCallback(
     (direction: 1 | -1) => {
@@ -82,14 +86,18 @@ export function GalleryGrid({ items }: GalleryGridProps) {
             key={item.src}
             type="button"
             className={`gallery-item is-${item.orientation}`}
-            onClick={() => setActiveIndex(index)}
+            onClick={(event) => {
+              lastTriggerRef.current = event.currentTarget;
+              setActiveIndex(index);
+            }}
             aria-label={`Ampliar fotografía: ${item.caption}`}
           >
             <Image
               src={item.src}
               alt={item.alt}
               fill
-              sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw"
+              quality={90}
+              sizes="(max-width: 760px) 60vw, (max-width: 1000px) 38vw, 28vw"
             />
             <span className="gallery-caption">
               {String(index + 1).padStart(2, "0")} / {item.caption}
@@ -139,7 +147,14 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 
             <figure className="lightbox-figure" onClick={(event) => event.stopPropagation()}>
               <div className="lightbox-image">
-                <Image src={activeItem.src} alt={activeItem.alt} fill sizes="92vw" />
+                <Image
+                  key={activeItem.src}
+                  src={activeItem.src}
+                  alt={activeItem.alt}
+                  fill
+                  quality={95}
+                  sizes="(max-width: 760px) 96vw, 1100px"
+                />
               </div>
               <figcaption className="lightbox-caption">
                 {activeItem.caption}
