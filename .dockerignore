@@ -1,0 +1,16 @@
+.git
+.gitignore
+.next
+out
+build
+node_modules
+assets/fuente
+*.log
+.env
+.env.*
+!.env.example
+.vscode
+.idea
+README.md
+AGENT.md
+tsconfig.tsbuildinfo

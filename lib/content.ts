@@ -56,6 +56,10 @@ export type SocialLinks = {
   youtube: string | null;
 };
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://madisonsc.io"
+).replace(/\/$/, "");
+
 export const site = {
   name: "Madison Sporting Club",
   shortName: "Madison SC",
@@ -65,8 +69,7 @@ export const site = {
   city: "Quito",
   country: "Ecuador",
   locale: "es-EC",
-  // TODO: dominio oficial definitivo.
-  url: "https://madison-sc.example",
+  url: siteUrl,
 } as const;
 
 export const contact = {
