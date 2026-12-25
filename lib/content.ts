@@ -556,14 +556,16 @@ export const board = {
 } as const;
 
 export const kitsShowcase = {
-  kicker: "Indumentaria oficial",
-  overline: "Showroom 360°",
-  title: "LA COLECCIÓN|EN *MOVIMIENTO.*",
-  lead: "Selecciona una equipación y una toma. Arrastra sobre el render para girarlo 360°: el video sigue tu movimiento, segundo a segundo.",
+  collectionKicker: "Indumentaria oficial",
   collectionOverline: "Cuatro equipaciones oficiales",
   collectionTitle: "CUATRO FORMAS|DE SER *MADISON.*",
   collectionLead:
-    "Pasa el cursor o enfoca una tarjeta para ver su animación 360°. Selecciónala para abrirla en el showroom.",
+    "Explora nuestras cuatro equipaciones oficiales. Selecciona cualquiera para abrirla en la colección en movimiento y ver sus cuatro tomas.",
+  showroomKicker: "Showroom 360°",
+  showroomOverline: "Indumentaria en detalle",
+  showroomTitle: "LA COLECCIÓN|EN *MOVIMIENTO.*",
+  showroomLead:
+    "Alterna entre equipaciones y sus cuatro tomas. Arrastra sobre el render para girar el uniforme 360° a tu ritmo.",
   kits: [
     {
       id: "home",

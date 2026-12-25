@@ -3,16 +3,7 @@
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Gauge,
-  Pause,
-  Play,
-  Sparkles,
-  ZoomIn,
-} from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
@@ -24,8 +15,6 @@ type KitCssVars = CSSProperties & {
   "--card-accent"?: string;
   "--card-glow"?: string;
 };
-
-const SPEEDS = [0.5, 1, 1.5] as const;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
@@ -111,7 +100,7 @@ function KitCollectionCard({
           stopPreview();
           onSelect(index);
         }}
-        aria-label={`Ver ${kit.label} en el showroom 360°`}
+        aria-label={`Ver ${kit.label} en la colección en movimiento`}
       >
         <span className="kit-card-media">
           <video
@@ -124,14 +113,14 @@ function KitCollectionCard({
             aria-hidden="true"
           />
           <span className="kit-card-num">{kit.number}</span>
-          <span className="kit-card-play">360° · PLAY</span>
+          <span className="kit-card-play">360°</span>
         </span>
         <span className="kit-card-body">
           <small>{kit.english}</small>
           <h3>{kit.name}</h3>
           <p>{kit.editorial.title}</p>
           <span className="kit-card-cta">
-            Ver en showroom
+            Ver en movimiento
             <ArrowUpRight size={15} aria-hidden="true" />
           </span>
         </span>
@@ -144,8 +133,8 @@ export function KitShowroom() {
   const reduceMotion = Boolean(useReducedMotion());
   const kits = kitsShowcase.kits;
 
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const showroomAnchorRef = useRef<HTMLDivElement | null>(null);
+  const collectionSectionRef = useRef<HTMLElement | null>(null);
+  const showroomSectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const videoARef = useRef<HTMLVideoElement | null>(null);
   const videoBRef = useRef<HTMLVideoElement | null>(null);
@@ -155,12 +144,8 @@ export function KitShowroom() {
   const [kitIndex, setKitIndex] = useState(0);
   const [shotIndex, setShotIndex] = useState(0);
   const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
-  const [speedIndex, setSpeedIndex] = useState(1);
-  const [zoomed, setZoomed] = useState(false);
-  const [autoMode, setAutoMode] = useState(false);
   const [isScrubbing, setIsScrubbing] = useState(false);
   const [sweepKey, setSweepKey] = useState(0);
 
@@ -169,7 +154,6 @@ export function KitShowroom() {
   const loadTokenRef = useRef(0);
   const cleanupTimerRef = useRef<number | null>(null);
   const pendingSyncTimeRef = useRef<number | undefined>(undefined);
-  const speedRef = useRef<number>(SPEEDS[1]);
   const scrubRef = useRef<{
     active: boolean;
     pointerId: number | null;
@@ -184,8 +168,6 @@ export function KitShowroom() {
 
   const currentKit = kits[kitIndex];
   const currentShot = currentKit.shots[shotIndex];
-  const currentSpeed = SPEEDS[speedIndex];
-  speedRef.current = currentSpeed;
 
   const getActiveVideo = useCallback((): HTMLVideoElement | null => {
     return activeSlotRef.current === 0 ? videoARef.current : videoBRef.current;
@@ -199,25 +181,26 @@ export function KitShowroom() {
         promise.catch(() => {
           if (!scrubRef.current.active) {
             setAutoplayBlocked(true);
-            setIsPlaying(false);
           }
         });
       }
     } catch {
       setAutoplayBlocked(true);
-      setIsPlaying(false);
     }
   }, []);
 
-  // Activa la carga de videos solo cuando el usuario se aproxima a #uniformes
+  // Activa la carga de videos cuando el usuario se aproxima a #uniformes o entra directo por ancla
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.location.hash === "#uniformes") {
+    if (
+      window.location.hash === "#uniformes" ||
+      window.location.hash === "#coleccion"
+    ) {
       setIsSectionReady(true);
       return;
     }
 
-    const node = sectionRef.current;
+    const node = collectionSectionRef.current;
     if (!node || !("IntersectionObserver" in window)) {
       setIsSectionReady(true);
       return;
@@ -237,7 +220,7 @@ export function KitShowroom() {
     return () => observer.disconnect();
   }, []);
 
-  // Motor Dual-Buffer: precarga el video entrante y realiza crossfade sin parpadeo
+  // Motor Dual-Buffer: precarga el video entrante y realiza crossfade fluido a velocidad 1.0×
   useEffect(() => {
     if (!isSectionReady) return;
 
@@ -295,7 +278,7 @@ export function KitShowroom() {
         }
       }
 
-      incoming.playbackRate = speedRef.current;
+      incoming.playbackRate = 1;
       activeSlotRef.current = incomingIndex;
       currentKeyRef.current = src;
 
@@ -305,8 +288,6 @@ export function KitShowroom() {
 
       if (!reduceMotion) {
         safePlay(incoming);
-      } else {
-        setIsPlaying(false);
       }
     });
 
@@ -329,34 +310,6 @@ export function KitShowroom() {
       }
     };
   }, [currentShot.video, isSectionReady, reduceMotion, safePlay]);
-
-  // Sincroniza velocidad en ambos buffers
-  useEffect(() => {
-    const rate = SPEEDS[speedIndex];
-    if (videoARef.current) videoARef.current.playbackRate = rate;
-    if (videoBRef.current) videoBRef.current.playbackRate = rate;
-  }, [speedIndex]);
-
-  // Auto-Pasarela: recorre tomas y equipaciones cada 9 s
-  useEffect(() => {
-    if (!autoMode || reduceMotion) return;
-
-    const timer = window.setInterval(() => {
-      setShotIndex((prevShot) => {
-        const shotsLength = kits[kitIndex].shots.length;
-        if (prevShot < shotsLength - 1) {
-          const activeVideo = getActiveVideo();
-          pendingSyncTimeRef.current = activeVideo?.currentTime ?? 0;
-          return prevShot + 1;
-        }
-        pendingSyncTimeRef.current = 0;
-        setKitIndex((prevKit) => (prevKit + 1) % kits.length);
-        return 0;
-      });
-    }, 9000);
-
-    return () => window.clearInterval(timer);
-  }, [autoMode, getActiveVideo, kitIndex, kits, reduceMotion]);
 
   const selectKit = useCallback(
     (nextIndex: number, nextShot = 0) => {
@@ -383,26 +336,15 @@ export function KitShowroom() {
 
   const handleCollectionSelect = useCallback(
     (index: number) => {
+      setIsSectionReady(true);
       selectKit(index, 0);
-      showroomAnchorRef.current?.scrollIntoView({
+      showroomSectionRef.current?.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
         block: "start",
       });
     },
     [reduceMotion, selectKit],
   );
-
-  const handleTogglePlay = useCallback(() => {
-    const video = getActiveVideo();
-    if (!video) return;
-    if (video.paused) {
-      setAutoplayBlocked(false);
-      safePlay(video);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  }, [getActiveVideo, safePlay]);
 
   const handleTabKeyDown = useCallback(
     (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -421,16 +363,6 @@ export function KitShowroom() {
     [kits.length, selectKit],
   );
 
-  const updateZoomOrigin = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const rect = stage.getBoundingClientRect();
-    const x = clamp(((event.clientX - rect.left) / Math.max(rect.width, 1)) * 100, 0, 100);
-    const y = clamp(((event.clientY - rect.top) / Math.max(rect.height, 1)) * 100, 0, 100);
-    stage.style.setProperty("--zoom-x", `${x.toFixed(1)}%`);
-    stage.style.setProperty("--zoom-y", `${y.toFixed(1)}%`);
-  }, []);
-
   const handleStagePointerDown = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
       const target = event.target as HTMLElement | null;
@@ -446,7 +378,6 @@ export function KitShowroom() {
         startTime: video.currentTime || 0,
       };
       video.pause();
-      setIsPlaying(false);
       setIsScrubbing(true);
       setAutoplayBlocked(false);
 
@@ -461,8 +392,6 @@ export function KitShowroom() {
 
   const handleStagePointerMove = useCallback(
     (event: PointerEvent<HTMLDivElement>) => {
-      updateZoomOrigin(event);
-
       const scrub = scrubRef.current;
       if (!scrub.active || scrub.pointerId !== event.pointerId) return;
 
@@ -483,26 +412,33 @@ export function KitShowroom() {
         // Ignorar errores de seek durante buffering
       }
     },
-    [getActiveVideo, updateZoomOrigin],
+    [getActiveVideo],
   );
 
-  const endScrubbing = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    const scrub = scrubRef.current;
-    if (!scrub.active) return;
-    if (scrub.pointerId !== null && event.pointerId !== scrub.pointerId) return;
+  const endScrubbing = useCallback(
+    (event: PointerEvent<HTMLDivElement>) => {
+      const scrub = scrubRef.current;
+      if (!scrub.active) return;
+      if (scrub.pointerId !== null && event.pointerId !== scrub.pointerId) return;
 
-    scrubRef.current.active = false;
-    scrubRef.current.pointerId = null;
-    setIsScrubbing(false);
+      scrubRef.current.active = false;
+      scrubRef.current.pointerId = null;
+      setIsScrubbing(false);
 
-    try {
-      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-        event.currentTarget.releasePointerCapture(event.pointerId);
+      try {
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+          event.currentTarget.releasePointerCapture(event.pointerId);
+        }
+      } catch {
+        // Ignorar si la captura ya fue liberada
       }
-    } catch {
-      // Ignorar si la captura ya fue liberada
-    }
-  }, []);
+
+      if (!reduceMotion) {
+        safePlay(getActiveVideo());
+      }
+    },
+    [getActiveVideo, reduceMotion, safePlay],
+  );
 
   const specRows = useMemo(
     () => [
@@ -517,29 +453,62 @@ export function KitShowroom() {
     [currentKit.specs],
   );
 
-  const sectionStyle: KitCssVars = {
+  const showroomStyle: KitCssVars = {
     "--kit-accent": currentKit.palette.accent,
     "--kit-glow": currentKit.palette.glow,
   };
 
   return (
-    <section
-      ref={sectionRef}
-      className="section kits-section"
-      id="uniformes"
-      style={sectionStyle}
-      aria-label="Indumentaria oficial de Madison Sporting Club"
-    >
-      <div className="kits-showroom-anchor" ref={showroomAnchorRef}>
-        <SectionKicker index="05" label={kitsShowcase.kicker} light />
+    <>
+      <section
+        ref={collectionSectionRef}
+        className="section kits-collection-section"
+        id="uniformes"
+        aria-label="Indumentaria oficial de Madison Sporting Club"
+      >
+        <SectionKicker index="05" label={kitsShowcase.collectionKicker} light />
 
         <div className="intro-grid kits-intro">
           <Reveal>
-            <p className="overline gold-text">{kitsShowcase.overline}</p>
-            <AccentTitle text={kitsShowcase.title} as="h2" className="kits-title" />
+            <p className="overline gold-text">{kitsShowcase.collectionOverline}</p>
+            <AccentTitle text={kitsShowcase.collectionTitle} as="h2" />
           </Reveal>
           <Reveal className="intro-copy kits-intro-copy" delay={0.1}>
-            <p>{kitsShowcase.lead}</p>
+            <p>{kitsShowcase.collectionLead}</p>
+          </Reveal>
+        </div>
+
+        <div className="kit-card-grid">
+          {kits.map((kit, index) => (
+            <KitCollectionCard
+              key={kit.id}
+              kit={kit}
+              index={index}
+              isActive={index === kitIndex}
+              isSectionReady={isSectionReady}
+              reduceMotion={reduceMotion}
+              onSelect={handleCollectionSelect}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section
+        ref={showroomSectionRef}
+        className="section kits-showroom-section"
+        id="coleccion"
+        style={showroomStyle}
+        aria-label="La colección en movimiento"
+      >
+        <SectionKicker index="06" label={kitsShowcase.showroomKicker} light />
+
+        <div className="intro-grid kits-intro">
+          <Reveal>
+            <p className="overline gold-text">{kitsShowcase.showroomOverline}</p>
+            <AccentTitle text={kitsShowcase.showroomTitle} as="h2" />
+          </Reveal>
+          <Reveal className="intro-copy kits-intro-copy" delay={0.1}>
+            <p>{kitsShowcase.showroomLead}</p>
           </Reveal>
         </div>
 
@@ -569,89 +538,101 @@ export function KitShowroom() {
         </div>
 
         <div className="kit-showroom-grid">
-          <div
-            ref={stageRef}
-            className={`kit-stage${zoomed ? " is-zoomed" : ""}${isScrubbing ? " is-scrubbing" : ""}`}
-            aria-label={`Visor 360° de ${currentKit.label}, toma ${currentShot.label}. Arrastra horizontalmente para girar la prenda.`}
-            onPointerDown={handleStagePointerDown}
-            onPointerMove={handleStagePointerMove}
-            onPointerUp={endScrubbing}
-            onPointerCancel={endScrubbing}
-            onLostPointerCapture={endScrubbing}
-          >
-            <div className="kit-video-bank" aria-hidden="true">
-              <video
-                ref={videoARef}
-                className={`kit-video${activeSlot === 0 ? " is-active" : ""}`}
-                muted
-                loop
-                playsInline
-                preload="auto"
-                onPlay={() => {
-                  if (activeSlotRef.current === 0) {
-                    setIsPlaying(true);
-                    setAutoplayBlocked(false);
-                  }
-                }}
-                onPause={() => {
-                  if (activeSlotRef.current === 0) setIsPlaying(false);
-                }}
-              />
-              <video
-                ref={videoBRef}
-                className={`kit-video${activeSlot === 1 ? " is-active" : ""}`}
-                muted
-                loop
-                playsInline
-                preload="auto"
-                onPlay={() => {
-                  if (activeSlotRef.current === 1) {
-                    setIsPlaying(true);
-                    setAutoplayBlocked(false);
-                  }
-                }}
-                onPause={() => {
-                  if (activeSlotRef.current === 1) setIsPlaying(false);
-                }}
-              />
-            </div>
-
-            <div className="kit-stage-floor" aria-hidden="true" />
-            {sweepKey > 0 && !reduceMotion && (
-              <div key={sweepKey} className="kit-stage-sweep" aria-hidden="true" />
-            )}
-
-            <div className="kit-stage-topbar">
-              <span>
-                {currentKit.number} · {currentKit.name}
-              </span>
-              <span>{currentShot.label}</span>
-            </div>
-
-            <div className="kit-stage-hint">Arrastra para girar 360°</div>
-
+          <div className="kit-stage-column">
             <div
-              className={`kit-stage-loader${isLoading ? " is-visible" : ""}`}
-              role="status"
-              aria-live="polite"
+              ref={stageRef}
+              className={`kit-stage${isScrubbing ? " is-scrubbing" : ""}`}
+              aria-label={`Visor 360° de ${currentKit.label}, toma ${currentShot.label}. Arrastra horizontalmente para girar la prenda.`}
+              onPointerDown={handleStagePointerDown}
+              onPointerMove={handleStagePointerMove}
+              onPointerUp={endScrubbing}
+              onPointerCancel={endScrubbing}
+              onLostPointerCapture={endScrubbing}
             >
-              <div className="kit-stage-spinner" aria-hidden="true" />
-              <p>Cargando render 3D</p>
+              <div className="kit-video-bank" aria-hidden="true">
+                <video
+                  ref={videoARef}
+                  className={`kit-video${activeSlot === 0 ? " is-active" : ""}`}
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  onPlay={() => {
+                    if (activeSlotRef.current === 0) setAutoplayBlocked(false);
+                  }}
+                />
+                <video
+                  ref={videoBRef}
+                  className={`kit-video${activeSlot === 1 ? " is-active" : ""}`}
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  onPlay={() => {
+                    if (activeSlotRef.current === 1) setAutoplayBlocked(false);
+                  }}
+                />
+              </div>
+
+              <div className="kit-stage-floor" aria-hidden="true" />
+              {sweepKey > 0 && !reduceMotion && (
+                <div key={sweepKey} className="kit-stage-sweep" aria-hidden="true" />
+              )}
+
+              <div className="kit-stage-topbar">
+                <span>
+                  {currentKit.number} · {currentKit.name}
+                </span>
+                <span>{currentShot.label}</span>
+              </div>
+
+              <div className="kit-stage-hint">Arrastra para girar 360°</div>
+
+              <div
+                className={`kit-stage-loader${isLoading ? " is-visible" : ""}`}
+                role="status"
+                aria-live="polite"
+              >
+                <div className="kit-stage-spinner" aria-hidden="true" />
+                <p>Cargando render 3D</p>
+              </div>
+
+              <div className={`kit-stage-gate${autoplayBlocked ? " is-visible" : ""}`}>
+                <p>El navegador pausó la reproducción</p>
+                <button
+                  type="button"
+                  className="btn btn-gold"
+                  onClick={() => {
+                    setAutoplayBlocked(false);
+                    safePlay(getActiveVideo());
+                  }}
+                >
+                  <Play size={14} aria-hidden="true" />
+                  Reanudar video
+                </button>
+              </div>
             </div>
 
-            <div className={`kit-stage-gate${autoplayBlocked ? " is-visible" : ""}`}>
-              <p>El navegador pausó la reproducción</p>
-              <button
-                type="button"
-                className="btn btn-gold"
-                onClick={() => {
-                  setAutoplayBlocked(false);
-                  safePlay(getActiveVideo());
-                }}
-              >
-                <Play size={14} aria-hidden="true" />
-                Reanudar video
-              </button>
+            <div className="kit-shots-bar" role="group" aria-label="Tomas disponibles">
+              <div className="kit-shots-header">
+                <span className="kit-shots-label">Selecciona una toma</span>
+                <span className="kit-shots-status">
+                  <b>{currentKit.number}</b> / {currentKit.name} · {currentShot.label}
+                </span>
+              </div>
+              <div className="kit-shot-tabs">
+                {currentKit.shots.map((shot, index) => (
+                  <button
+                    key={shot.id}
+                    type="button"
+                    className="kit-shot-btn"
+                    aria-pressed={index === shotIndex}
+                    onClick={() => selectShot(index)}
+                  >
+                    {shot.short}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -672,128 +653,8 @@ export function KitShowroom() {
 
             <div className="kit-panel-highlight">{currentKit.editorial.highlight}</div>
           </article>
-
-          <div className="kit-controls">
-            <div
-              className="kit-controls-group"
-              role="group"
-              aria-label="Tomas disponibles"
-            >
-              <span className="kit-controls-label">Toma</span>
-              <div className="kit-shot-tabs">
-                {currentKit.shots.map((shot, index) => (
-                  <button
-                    key={shot.id}
-                    type="button"
-                    className="kit-ctrl-btn kit-shot-btn"
-                    aria-pressed={index === shotIndex}
-                    onClick={() => selectShot(index)}
-                  >
-                    {shot.short}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="kit-controls-group">
-              <button
-                type="button"
-                className="kit-ctrl-btn kit-ctrl-icon"
-                aria-label="Equipación anterior"
-                onClick={() => selectKit(kitIndex - 1, 0)}
-              >
-                <ChevronLeft size={16} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="kit-ctrl-btn kit-ctrl-icon"
-                aria-label="Equipación siguiente"
-                onClick={() => selectKit(kitIndex + 1, 0)}
-              >
-                <ChevronRight size={16} aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="kit-controls-group kit-controls-actions">
-              <button
-                type="button"
-                className="kit-ctrl-btn"
-                onClick={handleTogglePlay}
-              >
-                {isPlaying ? (
-                  <Pause size={13} aria-hidden="true" />
-                ) : (
-                  <Play size={13} aria-hidden="true" />
-                )}
-                {isPlaying ? "Pausa" : "Reproducir"}
-              </button>
-
-              <button
-                type="button"
-                className="kit-ctrl-btn"
-                onClick={() => setSpeedIndex((prev) => (prev + 1) % SPEEDS.length)}
-              >
-                <Gauge size={13} aria-hidden="true" />
-                {currentSpeed.toFixed(1)}× Velocidad
-              </button>
-
-              <button
-                type="button"
-                className="kit-ctrl-btn"
-                aria-pressed={zoomed}
-                onClick={() => setZoomed((prev) => !prev)}
-              >
-                <ZoomIn size={13} aria-hidden="true" />
-                1.35× Zoom
-              </button>
-
-              {!reduceMotion && (
-                <button
-                  type="button"
-                  className="kit-ctrl-btn"
-                  aria-pressed={autoMode}
-                  onClick={() => setAutoMode((prev) => !prev)}
-                >
-                  <Sparkles size={13} aria-hidden="true" />
-                  Auto-Pasarela
-                </button>
-              )}
-            </div>
-
-            <span className="kit-controls-spacer" />
-
-            <span className="kit-controls-status">
-              <b>{currentKit.number}</b> / {currentKit.name} · {currentShot.short}
-            </span>
-          </div>
         </div>
-      </div>
-
-      <div className="kit-collection">
-        <div className="intro-grid kits-collection-head">
-          <Reveal>
-            <p className="overline gold-text">{kitsShowcase.collectionOverline}</p>
-            <AccentTitle text={kitsShowcase.collectionTitle} as="h2" />
-          </Reveal>
-          <Reveal className="intro-copy kits-intro-copy" delay={0.1}>
-            <p>{kitsShowcase.collectionLead}</p>
-          </Reveal>
-        </div>
-
-        <div className="kit-card-grid">
-          {kits.map((kit, index) => (
-            <KitCollectionCard
-              key={kit.id}
-              kit={kit}
-              index={index}
-              isActive={index === kitIndex}
-              isSectionReady={isSectionReady}
-              reduceMotion={reduceMotion}
-              onSelect={handleCollectionSelect}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
