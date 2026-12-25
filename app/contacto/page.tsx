@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { ArrowUpRight, Clock, Facebook, Instagram, MapPin, Youtube } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
+import { LocationMapSection } from "@/components/LocationMapSection";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { SectionKicker } from "@/components/SectionKicker";
 import { TikTokIcon } from "@/components/TikTokIcon";
@@ -128,6 +129,9 @@ export default function ContactoPage() {
               <br />
               {contact.address}
             </p>
+            <a className="text-link contact-map-link" href="#ubicacion">
+              Ver mapa interactivo <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
 
           <div className="contact-card">
@@ -141,8 +145,10 @@ export default function ContactoPage() {
         </div>
       </section>
 
+      <LocationMapSection index="02" variant="dark" id="ubicacion" />
+
       <section className="section steps-section">
-        <SectionKicker index="02" label="Cómo funciona" />
+        <SectionKicker index="03" label="Cómo funciona" />
         <div className="section-heading">
           <div>
             <p className="overline">Sin formularios, sin vueltas</p>

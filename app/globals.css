@@ -974,6 +974,35 @@ p em {
   text-transform: uppercase;
 }
 
+.fact-card-link {
+  transition: color 0.2s;
+}
+
+.fact-card-link .fact-copy b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fact-card-link .fact-copy b svg {
+  color: var(--gold);
+  flex: none;
+  transition: transform 0.2s var(--ease);
+}
+
+.fact-card-link:hover .fact-copy b {
+  color: var(--gold);
+}
+
+.fact-card-link:hover .fact-copy b svg {
+  transform: translate(2px, -2px);
+}
+
+.fact-card-link:hover .fact-icon {
+  border-color: var(--gold);
+  background: rgba(217, 182, 83, 0.12);
+}
+
 .values-quote {
   margin: clamp(36px, 5vw, 56px) 0 0;
   padding-top: 24px;
@@ -2375,6 +2404,350 @@ p em {
 }
 
 /* ------------------------------------------------------------------ */
+/* Auspiciantes oficiales                                              */
+/* ------------------------------------------------------------------ */
+
+.sponsors-section {
+  background: var(--black);
+  color: #fff;
+  border-top: 1px solid rgba(217, 182, 83, 0.22);
+  scroll-margin-top: var(--header-h);
+}
+
+.sponsors-section h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(44px, 6vw, 86px);
+  line-height: 0.9;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.sponsors-section h2 em {
+  color: var(--gold);
+}
+
+.sponsors-intro {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.sponsors-intro-copy p {
+  margin: 0;
+  color: #c3c5c7;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sponsor-card-wrap {
+  display: flex;
+  height: 100%;
+}
+
+.sponsor-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: clamp(28px, 4vw, 40px) 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--panel);
+  text-align: center;
+  transition: border-color 0.25s, transform 0.25s var(--ease), background 0.25s;
+}
+
+.sponsor-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.sponsor-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 182, 83, 0.55);
+  background: #151921;
+}
+
+.sponsor-card:hover::before {
+  opacity: 1;
+}
+
+.sponsor-logo-box {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 92px;
+  margin-bottom: 6px;
+}
+
+.sponsor-logo {
+  width: auto;
+  height: auto;
+  max-width: min(195px, 100%);
+  max-height: 76px;
+  object-fit: contain;
+  opacity: 0.92;
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+}
+
+.sponsor-card:hover .sponsor-logo {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.sponsor-name {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.sponsor-role {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sponsors-section + .cta-band {
+  border-top: 1px solid rgba(217, 182, 83, 0.24);
+}
+
+/* ------------------------------------------------------------------ */
+/* Ubicación y mapa de canchas de entrenamiento                        */
+/* ------------------------------------------------------------------ */
+
+.location-section {
+  background: var(--light);
+  color: var(--black);
+  scroll-margin-top: var(--header-h);
+}
+
+.location-section.is-dark {
+  background: var(--black);
+  color: #fff;
+}
+
+.location-section h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(44px, 6vw, 86px);
+  line-height: 0.9;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.location-section h2 em {
+  color: var(--gold-soft);
+}
+
+.location-section.is-dark h2 em {
+  color: var(--gold);
+}
+
+.location-intro {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.location-intro-copy p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.location-section.is-dark .location-intro-copy p {
+  color: #c3c5c7;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.location-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--light-line);
+  background: #fff;
+}
+
+.location-section.is-dark .location-info {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--panel);
+}
+
+.location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(169, 133, 44, 0.35);
+  background: rgba(217, 182, 83, 0.12);
+  color: var(--gold-ink);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.location-section.is-dark .location-badge {
+  border-color: rgba(217, 182, 83, 0.4);
+  background: rgba(217, 182, 83, 0.12);
+  color: var(--gold);
+}
+
+.location-info h3 {
+  margin: 0 0 20px;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(28px, 3.2vw, 38px);
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--light-line);
+}
+
+.location-section.is-dark .location-details {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.location-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--light-line);
+}
+
+.location-section.is-dark .location-details li {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.location-details svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--gold-soft);
+}
+
+.location-section.is-dark .location-details svg {
+  color: var(--gold);
+}
+
+.location-details small {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #777;
+}
+
+.location-section.is-dark .location-details small {
+  color: var(--muted);
+}
+
+.location-details b {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.location-info .btn {
+  margin-top: auto;
+}
+
+.location-map-wrap {
+  display: flex;
+  min-width: 0;
+}
+
+.location-map-frame {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 360px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--light-line);
+  background: #141820;
+}
+
+.location-section.is-dark .location-map-frame {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.location-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.contact-map-link {
+  margin-top: auto;
+}
+
+.footer-map-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 12px;
+  color: #d6d7da;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  transition: color 0.2s;
+}
+
+.footer-map-link svg:first-child {
+  color: var(--gold);
+  flex: none;
+}
+
+.footer-map-link:hover {
+  color: var(--gold);
+}
+
+/* ------------------------------------------------------------------ */
 /* Academia                                                            */
 /* ------------------------------------------------------------------ */
 
@@ -3201,13 +3574,18 @@ p em {
     grid-template-columns: 1fr;
   }
 
-  .kit-showroom-grid {
+  .kit-showroom-grid,
+  .location-grid {
     grid-template-columns: 1fr;
   }
 
   .kit-stage,
   .kit-shots-bar {
     max-width: 620px;
+  }
+
+  .location-map-frame {
+    min-height: 320px;
   }
 
   .gallery-grid {
@@ -3496,12 +3874,20 @@ p em {
   .commitments h2,
   .board-section h2,
   .kits-collection-section h2,
-  .kits-showroom-section h2 {
+  .kits-showroom-section h2,
+  .sponsors-section h2,
+  .location-section h2 {
     font-size: clamp(46px, 13vw, 74px);
   }
 
-  .board-grid {
+  .board-grid,
+  .sponsors-grid {
     grid-template-columns: 1fr;
+  }
+
+  .location-map-frame {
+    min-height: 280px;
+    aspect-ratio: 4 / 3;
   }
 
   .kit-tabs {

@@ -9,6 +9,7 @@ import { KitShowroom } from "@/components/KitShowroom";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
+import { SponsorsSection } from "@/components/SponsorsSection";
 import { ValueCard } from "@/components/ValueCard";
 import { club, images, pages, pathway, site, values } from "@/lib/content";
 
@@ -138,6 +139,8 @@ export default function ClubPage() {
       <BoardSection />
 
       <KitShowroom />
+
+      <SponsorsSection />
 
       <ContactCta title="¿QUIERES SER PARTE|DE *MADISON?*" />
     </>

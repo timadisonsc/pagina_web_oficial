@@ -18,7 +18,7 @@ const contentSecurityPolicy = [
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "media-src 'self'",
   "manifest-src 'self'",
-  "frame-src 'none'",
+  "frame-src https://www.google.com https://maps.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

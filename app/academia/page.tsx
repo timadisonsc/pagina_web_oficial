@@ -3,6 +3,7 @@ import { ArrowRight, Check, Dumbbell, ShieldCheck, Shirt, Trophy, CalendarCheck 
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
 import { FactsBar } from "@/components/FactsBar";
+import { LocationMapSection } from "@/components/LocationMapSection";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
@@ -181,6 +182,8 @@ export default function AcademiaPage() {
           </Reveal>
         </div>
       </section>
+
+      <LocationMapSection index="05" variant="light" id="ubicacion" />
 
       <ContactCta
         title="¡TE ESPERAMOS!|SÉ PARTE DE *MADISON.*"

@@ -52,8 +52,15 @@ const jsonLd = {
   ...(sameAs.length > 0 ? { sameAs } : {}),
   address: {
     "@type": "PostalAddress",
+    streetAddress: contact.address,
     addressLocality: site.city,
     addressCountry: "EC",
+  },
+  hasMap: contact.maps.url,
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: contact.maps.latitude,
+    longitude: contact.maps.longitude,
   },
 };
 

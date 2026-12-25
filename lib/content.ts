@@ -51,6 +51,15 @@ export type BoardMember = {
   alt: string;
 };
 
+export type SponsorItem = {
+  name: string;
+  role: string;
+  logo: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type KitShot = {
   id: "garment" | "full" | "wind" | "display";
   label: string;
@@ -113,6 +122,16 @@ export const contact = {
   city: "Quito, Ecuador",
   // TODO: horarios de atención de oficina o secretaría, si los hay.
   schedule: "Lunes, martes y viernes · 3:00 a 4:00 pm",
+  maps: {
+    placeName: "Parque México · Cancha México",
+    shortAddress: "Quito Norte · Cancha México",
+    url: "https://maps.app.goo.gl/KQNyEiUmgTPNDfiv9",
+    embedUrl:
+      "https://www.google.com/maps?q=-0.1823707,-78.4740633+(Parque+M%C3%A9xico,+Quito)&z=17&hl=es&output=embed",
+    latitude: -0.1823707,
+    longitude: -78.4740633,
+    ctaLabel: "Abrir en Google Maps",
+  },
   social: {
     instagram: "https://www.instagram.com/madisonsc_ec/",
     facebook: "https://www.facebook.com/Madisonsportingclub20/",
@@ -794,8 +813,51 @@ export const kitsShowcase = {
   ] satisfies KitItem[],
 } as const;
 
+export const trainingLocation = {
+  kicker: "Sede de entrenamiento",
+  overline: "Quito Norte · Parque México",
+  title: "DÓNDE|*ENTRENAMOS.*",
+  lead: "Entrenamos en las canchas del Parque México (Cancha México), en Quito Norte. Consulta el mapa interactivo o abre la ruta directa en Google Maps.",
+  categoriesLabel: "Categorías 11-16 años",
+} as const;
+
+export const sponsors = {
+  kicker: "Auspiciantes oficiales",
+  overline: "Aliados del club",
+  title: "QUIENES *IMPULSAN*|EL PROYECTO.",
+  lead: "Marcas aliadas que respaldan el desarrollo deportivo y formativo de Madison Sporting Club.",
+  items: [
+    {
+      name: "Flashmed",
+      role: "Salud y rendimiento",
+      logo: "/images/auspiciantes/flashmed.webp",
+      alt: "Logo oficial de Flashmed",
+      width: 1254,
+      height: 1254,
+    },
+    {
+      name: "Guanaby",
+      role: "Auspiciante oficial",
+      logo: "/images/auspiciantes/guanaby.webp",
+      alt: "Logo oficial de Guanaby",
+      width: 206,
+      height: 146,
+    },
+    {
+      name: "Pumaseg",
+      role: "Seguridad",
+      logo: "/images/auspiciantes/pumaseg.webp",
+      alt: "Logo oficial de Pumaseg",
+      width: 1323,
+      height: 1189,
+    },
+  ] satisfies SponsorItem[],
+} as const;
+
 export type ClubContent = typeof club;
 export type AcademiaContent = typeof academia;
 export type ContactPageContent = typeof contactPage;
 export type BoardContent = typeof board;
 export type KitsShowcaseContent = typeof kitsShowcase;
+export type SponsorsContent = typeof sponsors;
+export type TrainingLocationContent = typeof trainingLocation;

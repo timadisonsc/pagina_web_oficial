@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType } from "react";
-import { ArrowUpRight, Facebook, Instagram, Youtube } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, MapPin, Youtube } from "lucide-react";
 import { contact, images, nav, site, whatsappUrl } from "@/lib/content";
 import { TikTokIcon } from "./TikTokIcon";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -76,6 +76,17 @@ export function Footer() {
             <br />
             {contact.schedule}
           </p>
+          <a
+            className="footer-map-link"
+            href={contact.maps.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver ubicación de las canchas de entrenamiento en Google Maps"
+          >
+            <MapPin size={15} aria-hidden="true" />
+            Ver ubicación en Google Maps
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
           <a
             className="footer-wa"
             href={whatsappUrl()}
