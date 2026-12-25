@@ -12,7 +12,9 @@ import path from "node:path";
 import sharp from "sharp";
 
 const SRC = path.resolve("assets/fuente");
+const BOARD_SRC = path.resolve("assets/fuente/directiva");
 const OUT = path.resolve("public/images");
+const BOARD_OUT = path.resolve("public/images/directiva");
 const LOGO = path.resolve("assets/fuente/madison-logo.png");
 
 const JPEG_OPTIONS = {
@@ -202,6 +204,18 @@ const PHOTO_JOBS = [
   },
 ];
 
+// Retratos oficiales de la directiva (se mantiene su proporción nativa sin recortar el escudo)
+const BOARD_JOBS = [
+  { src: "presidente.png", out: "presidente.jpg", width: 762, height: 506 },
+  { src: "vicepresidenta.png", out: "vicepresidenta.jpg", width: 762, height: 506 },
+  { src: "secretario.png", out: "secretario.jpg", width: 1200, height: 900 },
+  { src: "tesorera.png", out: "tesorera.jpg", width: 762, height: 506 },
+  { src: "1er vocal.jpeg", out: "primer-vocal.jpg", width: 1200, height: 900 },
+  { src: "2do vocal.jpeg", out: "segundo-vocal.jpg", width: 1200, height: 900 },
+  { src: "director tecnico.png", out: "director-tecnico.jpg", width: 762, height: 506 },
+  { src: "medico general.jpeg", out: "medico-general.jpg", width: 1200, height: 900 },
+];
+
 async function preparePhotos() {
   for (const job of PHOTO_JOBS) {
     const input = path.join(SRC, job.src);
@@ -307,9 +321,42 @@ async function prepareOgImage() {
   console.log("✓ og-image.jpg (1200×630)");
 }
 
+async function prepareBoardPhotos() {
+  await mkdir(BOARD_OUT, { recursive: true });
+
+  for (const job of BOARD_JOBS) {
+    const input = path.join(BOARD_SRC, job.src);
+    const output = path.join(BOARD_OUT, job.out);
+
+    const metadata = await sharp(input).metadata();
+    if (
+      (metadata.width && job.width > metadata.width) ||
+      (metadata.height && job.height > metadata.height)
+    ) {
+      throw new Error(
+        `Upscaling bloqueado en directiva/${job.out}: destino ${job.width}×${job.height} supera original ${metadata.width}×${metadata.height}`,
+      );
+    }
+
+    await sharp(input)
+      .rotate()
+      .resize(job.width, job.height, {
+        fit: "cover",
+        position: "centre",
+        withoutEnlargement: true,
+        kernel: sharp.kernel.lanczos3,
+      })
+      .jpeg(JPEG_OPTIONS)
+      .toFile(output);
+
+    console.log(`✓ directiva/${job.out} (${job.width}×${job.height})`);
+  }
+}
+
 async function main() {
   await mkdir(OUT, { recursive: true });
   await preparePhotos();
+  await prepareBoardPhotos();
   await prepareLogo();
   await prepareOgImage();
   console.log("\nImágenes listas en public/images/");

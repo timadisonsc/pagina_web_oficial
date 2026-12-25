@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
+import { BoardSection } from "@/components/BoardSection";
 import { ContactCta } from "@/components/ContactCta";
 import { FactsBar } from "@/components/FactsBar";
+import { KitShowroom } from "@/components/KitShowroom";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
@@ -13,13 +15,13 @@ import { club, images, pages, pathway, site, values } from "@/lib/content";
 export const metadata: Metadata = {
   title: "El club",
   description:
-    "Conoce la identidad, la misión, la visión, los valores y la proyección de Madison Sporting Club en Quito Norte.",
+    "Conoce la identidad, valores, misión, visión, directiva e indumentaria oficial de Madison Sporting Club en Quito Norte.",
   alternates: { canonical: "/club" },
   openGraph: {
     url: "/club",
     title: `El club | ${site.name}`,
     description:
-      "Una escuela, un proceso y una proyección. Identidad y valores de Madison Sporting Club.",
+      "Identidad, valores, directiva e indumentaria oficial de Madison Sporting Club.",
     images: [{ url: images.club, width: 1122, height: 842, alt: site.name }],
   },
 };
@@ -132,6 +134,10 @@ export default function ClubPage() {
           </ul>
         </Reveal>
       </section>
+
+      <BoardSection />
+
+      <KitShowroom />
 
       <ContactCta title="¿QUIERES SER PARTE|DE *MADISON?*" />
     </>

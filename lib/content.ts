@@ -44,6 +44,49 @@ export type SocialLinks = {
   youtube: string | null;
 };
 
+export type BoardMember = {
+  role: string;
+  name: string;
+  photo: string;
+  alt: string;
+};
+
+export type KitShot = {
+  id: "garment" | "full" | "wind" | "display";
+  label: string;
+  short: string;
+  video: string;
+  caption: string;
+};
+
+export type KitItem = {
+  id: "home" | "away" | "gk-home" | "gk-away";
+  number: string;
+  name: string;
+  english: string;
+  label: string;
+  palette: {
+    accent: string;
+    glow: string;
+  };
+  editorial: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    highlight: string;
+  };
+  specs: {
+    cut: string;
+    colors: string;
+    fabric: string;
+    technology: string;
+    collar: string;
+    sleeve: string;
+    detail: string;
+  };
+  shots: KitShot[];
+};
+
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://madisonsc.io"
 ).replace(/\/$/, "");
@@ -455,6 +498,302 @@ export const contactPage = {
   ],
 } as const;
 
+export const board = {
+  kicker: "Directiva",
+  overline: "Liderazgo institucional",
+  title: "EL EQUIPO QUE|*LIDERA* EL CLUB.",
+  lead: "Las personas que impulsan la identidad, el trabajo y el crecimiento de Madison S.C. dentro y fuera de la cancha.",
+  members: [
+    {
+      role: "Presidente",
+      name: "Italo Fernando Andrade Avila",
+      photo: "/images/directiva/presidente.jpg",
+      alt: "Retrato oficial de Italo Fernando Andrade Avila, Presidente de Madison Sporting Club.",
+    },
+    {
+      role: "Vicepresidenta",
+      name: "Solange Paulina Andrade Rodríguez",
+      photo: "/images/directiva/vicepresidenta.jpg",
+      alt: "Retrato oficial de Solange Paulina Andrade Rodríguez, Vicepresidenta de Madison Sporting Club.",
+    },
+    {
+      role: "Secretario",
+      name: "Iván Alejandro Vergara Vargas",
+      photo: "/images/directiva/secretario.jpg",
+      alt: "Retrato oficial de Iván Alejandro Vergara Vargas, Secretario de Madison Sporting Club.",
+    },
+    {
+      role: "Tesorera",
+      name: "Mishell Alejandra Narváez Avilés",
+      photo: "/images/directiva/tesorera.jpg",
+      alt: "Retrato oficial de Mishell Alejandra Narváez Avilés, Tesorera de Madison Sporting Club.",
+    },
+    {
+      role: "Primer Vocal",
+      name: "Freddy Gilberto Muñoz Saltos",
+      photo: "/images/directiva/primer-vocal.jpg",
+      alt: "Retrato oficial de Freddy Gilberto Muñoz Saltos, Primer Vocal de Madison Sporting Club.",
+    },
+    {
+      role: "Segundo Vocal",
+      name: "Cristian Antonio Taco Santillán",
+      photo: "/images/directiva/segundo-vocal.jpg",
+      alt: "Retrato oficial de Cristian Antonio Taco Santillán, Segundo Vocal de Madison Sporting Club.",
+    },
+    {
+      role: "Director Técnico",
+      name: "Luis Steven Narvaez Avilés",
+      photo: "/images/directiva/director-tecnico.jpg",
+      alt: "Retrato oficial de Luis Steven Narvaez Avilés, Director Técnico de Madison Sporting Club.",
+    },
+    {
+      role: "Médico General",
+      name: "Gabriel Jaramillo",
+      photo: "/images/directiva/medico-general.jpg",
+      alt: "Retrato oficial de Gabriel Jaramillo, Médico General de Madison Sporting Club.",
+    },
+  ] satisfies BoardMember[],
+} as const;
+
+export const kitsShowcase = {
+  kicker: "Indumentaria oficial",
+  overline: "Showroom 360°",
+  title: "LA COLECCIÓN|EN *MOVIMIENTO.*",
+  lead: "Selecciona una equipación y una toma. Arrastra sobre el render para girarlo 360°: el video sigue tu movimiento, segundo a segundo.",
+  collectionOverline: "Cuatro equipaciones oficiales",
+  collectionTitle: "CUATRO FORMAS|DE SER *MADISON.*",
+  collectionLead:
+    "Pasa el cursor o enfoca una tarjeta para ver su animación 360°. Selecciónala para abrirla en el showroom.",
+  kits: [
+    {
+      id: "home",
+      number: "01",
+      name: "Local",
+      english: "Home",
+      label: "Equipación Local",
+      palette: {
+        accent: "#d9b653",
+        glow: "rgba(217, 182, 83, 0.30)",
+      },
+      editorial: {
+        eyebrow: "La base de todo",
+        title: "Azul marino. Dorado. Pertenencia.",
+        body: "La equipación local rescata el azul profundo como emblema y lo ilumina con un dorado que evoca los trofeos y la historia del club. Cada línea está pensada para leerse igual en la grada, en la cámara y bajo las luces del estadio.",
+        highlight: "Identidad · 01 / 04",
+      },
+      specs: {
+        cut: "Corte atlético regular",
+        colors: "Azul marino / dorado",
+        fabric: "Poliéster reciclado de alta densidad",
+        technology: "Dry-West · control térmico",
+        collar: "Cuello redondo reforzado",
+        sleeve: "Manga corta con ribete dorado",
+        detail: "Escudo bordado y numeración termosellada",
+      },
+      shots: [
+        {
+          id: "garment",
+          label: "Prenda 360°",
+          short: "360°",
+          video: "/videos/uniformes/local-360.mp4",
+          caption: "Giro completo de la prenda.",
+        },
+        {
+          id: "full",
+          label: "Uniforme completo",
+          short: "Completo",
+          video: "/videos/uniformes/local-completo.mp4",
+          caption: "Equipación completa en contexto.",
+        },
+        {
+          id: "wind",
+          label: "Simulación viento",
+          short: "Viento",
+          video: "/videos/uniformes/local-viento.mp4",
+          caption: "Caída y movimiento del textil.",
+        },
+        {
+          id: "display",
+          label: "Vista exhibición",
+          short: "Exhibición",
+          video: "/videos/uniformes/local-exhibicion.mp4",
+          caption: "Presentación frontal de estudio.",
+        },
+      ],
+    },
+    {
+      id: "away",
+      number: "02",
+      name: "Alterno",
+      english: "Away",
+      label: "Equipación Alterna",
+      palette: {
+        accent: "#d9b653",
+        glow: "rgba(148, 184, 232, 0.28)",
+      },
+      editorial: {
+        eyebrow: "Fuera de casa, siempre propio",
+        title: "Blanco glaciar con alma marina.",
+        body: "El alterno invierte la jerarquía cromática: blanco glaciar como lienzo, azul marino para anclar la silueta y dorado para mantener el vínculo con la identidad local. Una equipación diseñada para destacar bajo cualquier luz.",
+        highlight: "Identidad · 02 / 04",
+      },
+      specs: {
+        cut: "Corte atlético ajustado",
+        colors: "Blanco glaciar / marino / dorado",
+        fabric: "Microfibra reciclada de secado rápido",
+        technology: "Dry-West · ventilación selectiva",
+        collar: "Cuello tipo V con cinta interior",
+        sleeve: "Manga corta con franja marina",
+        detail: "Detalles dorados en costuras de hombro",
+      },
+      shots: [
+        {
+          id: "garment",
+          label: "Prenda 360°",
+          short: "360°",
+          video: "/videos/uniformes/alterno-360.mp4",
+          caption: "Giro completo de la prenda.",
+        },
+        {
+          id: "full",
+          label: "Uniforme completo",
+          short: "Completo",
+          video: "/videos/uniformes/alterno-completo.mp4",
+          caption: "Equipación completa en contexto.",
+        },
+        {
+          id: "wind",
+          label: "Simulación viento",
+          short: "Viento",
+          video: "/videos/uniformes/alterno-viento.mp4",
+          caption: "Caída y movimiento del textil.",
+        },
+        {
+          id: "display",
+          label: "Vista exhibición",
+          short: "Exhibición",
+          video: "/videos/uniformes/alterno-exhibicion.mp4",
+          caption: "Presentación frontal de estudio.",
+        },
+      ],
+    },
+    {
+      id: "gk-home",
+      number: "03",
+      name: "Arquero Local",
+      english: "Goalkeeper · Home",
+      label: "Equipación Arquero Local",
+      palette: {
+        accent: "#57b8df",
+        glow: "rgba(87, 184, 223, 0.32)",
+      },
+      editorial: {
+        eyebrow: "El último recurso",
+        title: "Celeste hielo para dominar el área.",
+        body: "La equipación de arquero local usa un celeste de alta visibilidad que contrasta con el marino del resto del equipo. Volumen, agarre y lectura inmediata para quien decide el último pase.",
+        highlight: "Identidad · 03 / 04",
+      },
+      specs: {
+        cut: "Corte técnico con refuerzos",
+        colors: "Celeste hielo / marino / blanco",
+        fabric: "Malla técnica elástica de doble capa",
+        technology: "Dry-West · amortiguación de impacto",
+        collar: "Cuello redondo con protectores",
+        sleeve: "Manga larga con refuerzo en codo",
+        detail: "Paneles antideslizantes en pecho",
+      },
+      shots: [
+        {
+          id: "garment",
+          label: "Prenda 360°",
+          short: "360°",
+          video: "/videos/uniformes/arquero-local-360.mp4",
+          caption: "Giro completo de la prenda.",
+        },
+        {
+          id: "full",
+          label: "Uniforme completo",
+          short: "Completo",
+          video: "/videos/uniformes/arquero-local-completo.mp4",
+          caption: "Equipación completa en contexto.",
+        },
+        {
+          id: "wind",
+          label: "Simulación viento",
+          short: "Viento",
+          video: "/videos/uniformes/arquero-local-viento.mp4",
+          caption: "Caída y movimiento del textil.",
+        },
+        {
+          id: "display",
+          label: "Vista exhibición",
+          short: "Exhibición",
+          video: "/videos/uniformes/arquero-local-exhibicion.mp4",
+          caption: "Presentación frontal de estudio.",
+        },
+      ],
+    },
+    {
+      id: "gk-away",
+      number: "04",
+      name: "Arquero Alterno",
+      english: "Goalkeeper · Away",
+      label: "Equipación Arquero Alterna",
+      palette: {
+        accent: "#b078f0",
+        glow: "rgba(123, 53, 184, 0.38)",
+      },
+      editorial: {
+        eyebrow: "Contraste total",
+        title: "Púrpura real. Presencia absoluta.",
+        body: "La alterna del arquero rompe el esquema con púrpura real y dorado. Una combinación audaz que mantiene la elegancia del club y garantiza distinción incluso en noches de baja visibilidad.",
+        highlight: "Identidad · 04 / 04",
+      },
+      specs: {
+        cut: "Corte técnico con refuerzos",
+        colors: "Púrpura real / dorado / índigo",
+        fabric: "Malla técnica elástica de doble capa",
+        technology: "Dry-West · amortiguación de impacto",
+        collar: "Cuello redondo con protectores",
+        sleeve: "Manga larga con franja dorada",
+        detail: "Escudo metálico aplicado en pecho",
+      },
+      shots: [
+        {
+          id: "garment",
+          label: "Prenda 360°",
+          short: "360°",
+          video: "/videos/uniformes/arquero-alterno-360.mp4",
+          caption: "Giro completo de la prenda.",
+        },
+        {
+          id: "full",
+          label: "Uniforme completo",
+          short: "Completo",
+          video: "/videos/uniformes/arquero-alterno-completo.mp4",
+          caption: "Equipación completa en contexto.",
+        },
+        {
+          id: "wind",
+          label: "Simulación viento",
+          short: "Viento",
+          video: "/videos/uniformes/arquero-alterno-viento.mp4",
+          caption: "Caída y movimiento del textil.",
+        },
+        {
+          id: "display",
+          label: "Vista exhibición",
+          short: "Exhibición",
+          video: "/videos/uniformes/arquero-alterno-exhibicion.mp4",
+          caption: "Presentación frontal de estudio.",
+        },
+      ],
+    },
+  ] satisfies KitItem[],
+} as const;
+
 export type ClubContent = typeof club;
 export type AcademiaContent = typeof academia;
 export type ContactPageContent = typeof contactPage;
+export type BoardContent = typeof board;
+export type KitsShowcaseContent = typeof kitsShowcase;
