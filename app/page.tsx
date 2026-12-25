@@ -3,20 +3,20 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
+import { FactsBar } from "@/components/FactsBar";
 import { GalleryGrid } from "@/components/GalleryGrid";
 import { JsonLd } from "@/components/JsonLd";
-import { NewsCard } from "@/components/NewsCard";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
 import { ValueCard } from "@/components/ValueCard";
 import {
   academia,
+  club,
   contact,
   gallery,
   hero,
   images,
-  news,
   site,
   statements,
   stages,
@@ -133,23 +133,22 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="facts-band" aria-label="Datos clave de la academia">
+        <FactsBar />
+      </section>
+
       <section className="section intro" id="club">
         <SectionKicker index="01" label="Nuestra identidad" />
         <div className="intro-grid">
           <Reveal>
-            <p className="overline">Más que un club</p>
-            <AccentTitle text="EL FÚTBOL NOS|UNE. *EL FUTURO*|NOS INSPIRA." />
+            <p className="overline">{club.overline}</p>
+            <AccentTitle text={club.title} />
           </Reveal>
           <Reveal className="intro-copy" delay={0.1}>
-            <p className="lead">
-              En Madison SC creemos que cada entrenamiento es una oportunidad
-              para crecer.
-            </p>
-            <p>
-              Promovemos una formación deportiva donde el esfuerzo, el respeto y
-              el trabajo en equipo acompañan cada paso dentro y fuera de la
-              cancha.
-            </p>
+            <p className="lead">{club.lead}</p>
+            {club.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
             <Link className="text-link" href="/club">
               CONOCE NUESTRA PROPUESTA <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
@@ -199,27 +198,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section news">
-        <SectionKicker index="03" label="Actualidad Madison" />
-        <div className="section-heading">
-          <div>
-            <p className="overline">Lo que nos mueve</p>
-            <AccentTitle text="VIVE EL *CLUB.*" />
-          </div>
-          <Link className="text-link" href="/noticias">
-            VER TODAS LAS NOTICIAS <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="news-grid">
-          {news.map((item, index) => (
-            <Reveal key={item.slug} delay={index * 0.08}>
-              <NewsCard item={item} index={index} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       <section className="statement">
         <div className="statement-media" aria-hidden="true">
           <ResponsivePicture
@@ -241,7 +219,7 @@ export default function HomePage() {
       </section>
 
       <section className="section gallery-section">
-        <SectionKicker index="04" label="Momentos Madison" />
+        <SectionKicker index="03" label="Momentos Madison" />
         <div className="section-heading">
           <div>
             <p className="overline">Dentro y fuera de la cancha</p>

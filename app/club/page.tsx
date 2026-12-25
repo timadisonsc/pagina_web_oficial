@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
+import { FactsBar } from "@/components/FactsBar";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
 import { ValueCard } from "@/components/ValueCard";
-import { club, images, pages, site, values } from "@/lib/content";
+import { club, images, pages, pathway, site, values } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "El club",
   description:
-    "Conoce la identidad, los valores, la misión y la visión de Madison Sporting Club en Quito, Ecuador.",
+    "Conoce la identidad, la misión, la visión, los valores y la proyección de Madison Sporting Club en Quito Norte.",
   alternates: { canonical: "/club" },
   openGraph: {
     url: "/club",
     title: `El club | ${site.name}`,
     description:
-      "Identidad, valores y compromiso de Madison Sporting Club.",
+      "Una escuela, un proceso y una proyección. Identidad y valores de Madison Sporting Club.",
     images: [{ url: images.club, width: 1122, height: 842, alt: site.name }],
   },
 };
@@ -46,6 +48,10 @@ export default function ClubPage() {
         </div>
       </section>
 
+      <section className="facts-band" aria-label="Datos clave de la academia">
+        <FactsBar />
+      </section>
+
       <section className="section intro">
         <SectionKicker index="01" label="Nuestra identidad" />
         <div className="intro-grid">
@@ -66,6 +72,8 @@ export default function ClubPage() {
             <ValueCard key={value.title} value={value} index={index} />
           ))}
         </div>
+
+        <p className="values-quote">“{club.quote}”</p>
       </section>
 
       <section className="section split-section">
@@ -79,26 +87,38 @@ export default function ClubPage() {
           />
         </Reveal>
         <Reveal className="split-content" delay={0.1}>
-          <SectionKicker index="02" label="Nuestra historia" />
-          <h2>UNA HISTORIA QUE SE CONSTRUYE</h2>
-          <p>{club.history}</p>
-          <p className="muted-note">
-            TODO: completar con los hitos y datos oficiales del club.
-          </p>
+          <SectionKicker index="02" label={pathway.overline} />
+          <AccentTitle text={pathway.title} as="h2" />
+          <ol className="pathway-list">
+            {pathway.steps.map((step, index) => (
+              <li key={step}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <b>{step}</b>
+                {index < pathway.steps.length - 1 && (
+                  <ArrowRight size={14} aria-hidden="true" />
+                )}
+              </li>
+            ))}
+          </ol>
+          <p className="pathway-quote">“{pathway.quote}”</p>
         </Reveal>
       </section>
 
       <section className="section mission-section">
         <div className="mission-grid">
           <Reveal className="mission-card">
-            <span className="mission-number">01</span>
-            <h2>Misión</h2>
-            <p>{club.mission}</p>
+            <span className="mission-number">01 / MISIÓN</span>
+            <h2>{club.mission.label}</h2>
+            {club.mission.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </Reveal>
           <Reveal className="mission-card" delay={0.1}>
-            <span className="mission-number">02</span>
-            <h2>Visión</h2>
-            <p>{club.vision}</p>
+            <span className="mission-number">02 / VISIÓN</span>
+            <h2>{club.vision.label}</h2>
+            {club.vision.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </Reveal>
         </div>
 
@@ -113,10 +133,7 @@ export default function ClubPage() {
         </Reveal>
       </section>
 
-      <ContactCta
-        title="¿QUIERES SER PARTE|DE *MADISON?*"
-        message="Hola Madison SC, quiero conocer más sobre el club."
-      />
+      <ContactCta title="¿QUIERES SER PARTE|DE *MADISON?*" />
     </>
   );
 }

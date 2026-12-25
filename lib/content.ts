@@ -1,7 +1,7 @@
 /**
  * Única fuente de verdad del sitio.
  *
- * Todo el contenido editable (textos, imágenes, etapas, noticias y contacto)
+ * Todo el contenido editable (textos, imágenes, etapas, inversión y contacto)
  * vive aquí. Los datos que todavía no están confirmados se marcan con `TODO`.
  */
 
@@ -30,18 +30,6 @@ export type Stage = {
   whatsappMessage: string;
 };
 
-export type NewsItem = {
-  slug: string;
-  category: string;
-  dateLabel: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  imageAlt: string;
-  body: string[];
-  draft?: boolean;
-};
-
 export type GalleryItem = {
   src: string;
   alt: string;
@@ -63,9 +51,9 @@ const siteUrl = (
 export const site = {
   name: "Madison Sporting Club",
   shortName: "Madison SC",
-  tagline: "Formamos deportistas. Construimos futuro.",
+  tagline: "Formamos jugadores. Formamos personas.",
   description:
-    "Madison Sporting Club: formación deportiva, fútbol, comunidad y desarrollo integral en Quito, Ecuador.",
+    "Academia de fútbol para categorías 11-16 años en Quito Norte: formación técnica, táctica, física y en valores. Madison Sporting Club.",
   city: "Quito",
   country: "Ecuador",
   locale: "es-EC",
@@ -74,17 +62,14 @@ export const site = {
 
 export const contact = {
   whatsapp: {
-    // TODO: reemplazar por el número oficial en formato internacional.
-    number: "593900000000",
-    display: "+593 9XX XXX XXX",
-    baseMessage: "Hola Madison SC, quiero información sobre la academia.",
-    isPlaceholder: true,
+    number: "593980865470",
+    display: "+593 98 086 5470",
+    baseMessage: "Hola Madison SC, quiero información sobre la academia (categorías 11-16 años).",
   },
-  // TODO: dirección exacta del club.
-  address: "Dirección pendiente de confirmar",
+  address: "Quito Norte, Cancha México",
   city: "Quito, Ecuador",
-  // TODO: horarios oficiales de atención y entrenamientos.
-  schedule: "Horarios pendientes de confirmar",
+  // TODO: horarios de atención de oficina o secretaría, si los hay.
+  schedule: "Lunes, martes y viernes · 3:00 a 4:00 pm",
   social: {
     instagram: "https://www.instagram.com/madisonsc_ec/",
     facebook: "https://www.facebook.com/Madisonsportingclub20/",
@@ -114,8 +99,6 @@ export const images = {
   formacion: "/images/academia-formacion.jpg",
   desarrollo: "/images/academia-desarrollo.jpg",
   competencia: "/images/academia-competencia.jpg",
-  noticiasHero: "/images/noticias-hero.jpg",
-  noticiasHeroMobile: "/images/noticias-hero-mobile.jpg",
   galeriaHero: "/images/galeria-hero.jpg",
   galeriaHeroMobile: "/images/galeria-hero-mobile.jpg",
   contacto: "/images/contacto.jpg",
@@ -126,16 +109,15 @@ export const nav: NavItem[] = [
   { label: "Inicio", href: "/" },
   { label: "El club", href: "/club" },
   { label: "Academia", href: "/academia" },
-  { label: "Noticias", href: "/noticias" },
   { label: "Galería", href: "/galeria" },
   { label: "Contacto", href: "/contacto" },
 ];
 
 export const hero = {
-  eyebrow: "Quito · Ecuador · Pasión por el fútbol",
+  eyebrow: "Quito Norte · Categorías 11-16 años",
   title: "EL FUTURO|SE JUEGA *HOY.*",
   intro:
-    "Formamos deportistas. Construimos futuro. Vivimos el fútbol con pasión, disciplina y equipo.",
+    "Formación futbolística integral: técnica, táctica, preparación física y valores humanos para jugadores de 11 a 16 años.",
   primaryCta: { label: "Descubre la academia", href: "/academia" },
   secondaryCta: { label: "Conoce Madison", href: "/club" },
 } as const;
@@ -146,31 +128,24 @@ export const pages = {
     eyebrow: "El club",
     title: "MÁS QUE|UN *CLUB.*",
     intro:
-      "Una comunidad que comparte el fútbol como herramienta de crecimiento, identidad y futuro.",
+      "Una escuela, un proceso y una proyección: formamos jugadores y formamos personas.",
   },
   academia: {
     index: "02",
-    eyebrow: "Academia",
+    eyebrow: "Academia · 11-16 años",
     title: "CRECE EN|LA *CANCHA.*",
     intro:
-      "Un camino formativo por etapas, con objetivos claros y acompañamiento cercano.",
-  },
-  noticias: {
-    index: "03",
-    eyebrow: "Actualidad",
-    title: "VIVE EL *CLUB.*",
-    intro:
-      "Historias, novedades y momentos que se viven dentro y fuera de la cancha.",
+      "Entrenamiento planificado, competencia y una experiencia completa de formación.",
   },
   galeria: {
-    index: "04",
+    index: "03",
     eyebrow: "Momentos Madison",
     title: "EN *ACCIÓN.*",
     intro:
       "La pasión se vive en cada entrenamiento, en cada partido y en cada encuentro del equipo.",
   },
   contacto: {
-    index: "05",
+    index: "04",
     eyebrow: "Contacto",
     title: "*HABLEMOS.*",
     intro:
@@ -179,209 +154,240 @@ export const pages = {
 } as const;
 
 export const tickerWords = [
-  "Pasión",
+  "Técnica",
+  "Táctica",
+  "Preparación física",
+  "Valores humanos",
   "Disciplina",
-  "Identidad",
-  "Trabajo en equipo",
-  "Futuro",
+  "Proyección",
 ];
 
 export const values: Value[] = [
   {
-    icon: "target",
-    title: "Disciplina",
-    description: "El compromiso diario nos impulsa a dar lo mejor.",
+    icon: "shield",
+    title: "Respeto",
+    description:
+      "Reglas del juego, compañeros, rivales, árbitros, entrenadores e instalaciones.",
   },
   {
-    icon: "users",
-    title: "Comunidad",
-    description: "Crecemos cuando jugamos y avanzamos juntos.",
+    icon: "target",
+    title: "Disciplina",
+    description: "Puntualidad, constancia, preparación, nutrición y descanso.",
   },
   {
     icon: "trophy",
-    title: "Superación",
-    description: "Buscamos aprender, mejorar y superar desafíos.",
+    title: "Compromiso",
+    description:
+      "Entrega en cada sesión, lealtad al equipo y responsabilidad con el proceso.",
   },
   {
-    icon: "shield",
-    title: "Identidad",
-    description: "Representamos nuestros colores con orgullo.",
+    icon: "users",
+    title: "Humanidad",
+    description:
+      "Empatía, compañerismo, humildad, resiliencia y sentido de pertenencia.",
   },
 ];
 
 export const club = {
-  overline: "Más que un club",
-  title: "EL FÚTBOL NOS|UNE. *EL FUTURO*|NOS INSPIRA.",
-  lead: "En Madison SC creemos que cada entrenamiento es una oportunidad para crecer.",
+  overline: "¿Qué es Madison S.C.?",
+  title: "UNA *ESCUELA.*|UN PROCESO.|UNA *PROYECCIÓN.*",
+  lead: "Una escuela, un proceso, una proyección.",
   paragraphs: [
-    "Promovemos una formación deportiva donde el esfuerzo, el respeto y el trabajo en equipo acompañan cada paso dentro y fuera de la cancha.",
-    "Nuestra comunidad reúne a deportistas, familias y cuerpo técnico alrededor de una misma idea: el deporte transforma personas.",
+    "Madison S.C. nace con el propósito de brindar una formación futbolística integral y de alto valor formativo, combinando Técnica, Táctica, Preparación Física y Valores Humanos.",
+    "Nuestro proyecto busca desarrollar jugadores dentro de un entorno seguro, disciplinado y competitivo, con una visión de crecimiento hacia nuestras divisiones formativas y el futuro rendimiento del club.",
   ],
-  // TODO: completar con la historia y los datos oficiales del club.
-  history:
-    "La historia de Madison SC se está construyendo cada temporada. Aquí compartiremos los hitos, los equipos y las personas que hacen posible el proyecto.",
-  mission:
-    "Formar deportistas íntegros a través del fútbol, impulsando hábitos, valores y confianza dentro y fuera de la cancha.",
-  vision:
-    "Ser un referente de formación deportiva en Quito, reconocido por su comunidad, su identidad y su compromiso con el desarrollo de sus jugadores.",
+  quote:
+    "El jugador es valorado como persona antes que como un resultado en la tabla",
+  mission: {
+    label: "Formar Jugadores. Formar Personas",
+    paragraphs: [
+      "Impartir un entrenamiento futbolístico integral y de alto valor formativo, combinando la enseñanza técnica, táctica y física con valores humanos, disciplina y carácter competitivo.",
+      "Trabajamos para que cada jugador pueda desarrollarse en un entorno seguro, disciplinado y competitivo, con una visión de crecimiento hacia mayores niveles de rendimiento deportivo y el futuro del club.",
+    ],
+  },
+  vision: {
+    label: "Construir una cantera",
+    paragraphs: [
+      "La visión de Madison S.C. es consolidarse como una academia formativa referente a nivel local y nacional, reconocida por su excelencia metodológica y su modelo de desarrollo deportivo integral.",
+    ],
+  },
   commitments: [
-    "Entrenamientos planificados y progresivos",
-    "Acompañamiento cercano a cada deportista",
-    "Ambiente seguro, respetuoso e inclusivo",
-    "Vínculo activo con las familias",
+    "Entorno seguro, disciplinado y competitivo",
+    "Formación técnica, táctica y física",
+    "Valores humanos y carácter competitivo",
+    "Crecimiento hacia divisiones formativas y el club",
   ],
 } as const;
 
+export const pathway = {
+  overline: "Una escuela · un proceso · una proyección",
+  title: "DE LA *ESCUELA*|A LA *PROYECCIÓN.*",
+  steps: [
+    "Escuela de fútbol",
+    "Desarrollo formativo",
+    "Competencia",
+    "Divisiones formativas",
+    "Proyección deportiva",
+  ],
+  quote: "Formamos hoy al jugador que mañana puede representar a Madison S.C.",
+} as const;
+
+export const facts = [
+  { label: "Categorías", value: "11-16 años" },
+  { label: "Días de entrenamiento", value: "Lunes, martes y viernes · 3:00 a 4:00 pm" },
+  { label: "Lugar", value: "Quito Norte · Cancha México" },
+] as const;
+
 export const academia = {
-  overline: "Formación deportiva",
+  overline: "Categorías 11-16 años",
   title: "CRECE EN|LA *CANCHA.*",
-  lead: "Cada jugador tiene su propio camino.",
+  lead: "Cada sesión tiene un propósito.",
   paragraphs: [
-    "En Madison SC impulsamos el desarrollo deportivo a través de experiencias que inspiran, enseñan y fortalecen.",
-    "Trabajamos por etapas para que cada deportista avance a su ritmo, con objetivos claros y disfrutando del juego.",
+    "Madison S.C. nace con el propósito de brindar una formación futbolística integral y de alto valor formativo combinando técnica, táctica, preparación física y valores humanos.",
+    "Más que decir «entrenamos dos veces por semana», cada sesión está planificada para desarrollar jugadores en un entorno seguro, disciplinado y competitivo.",
   ],
   method: [
     {
-      title: "Técnica",
-      description: "Fundamentos, control y confianza con el balón.",
+      title: "Entrenamiento Planificado",
+      description: "Sesiones adaptadas por categoría e intensidad.",
     },
     {
-      title: "Inteligencia de juego",
-      description: "Lectura del juego, toma de decisiones y trabajo en equipo.",
+      title: "Desarrollo Técnico y Táctico",
+      description: "Trabajo progresivo orientado a la comprensión del juego.",
     },
     {
-      title: "Preparación física",
-      description: "Movimiento, coordinación y hábitos saludables.",
+      title: "Preparación Física",
+      description: "Coordinación, velocidad, resistencia y prevención.",
     },
     {
-      title: "Valores",
-      description: "Disciplina, respeto, esfuerzo y sentido de pertenencia.",
+      title: "Juego y Competencia",
+      description: "Aplicación de los aprendizajes en situaciones reales.",
     },
   ],
+} as const;
+
+export const experience = {
+  overline: "Experiencia completa de formación",
+  title: "MÁS QUE|*ENTRENAMIENTO.*",
+  lead: "Tu hijo no solo viene a entrenar. Viene a formar parte de Madison S.C.",
+  items: [
+    {
+      title: "Entrenamientos planificados",
+      description:
+        "Desarrollo técnico, táctico y físico adaptado al proceso formativo.",
+    },
+    {
+      title: "Indumentaria oficial",
+      description: "Uniforme de juego y uniforme de calentamiento.",
+    },
+    {
+      title: "Competencia",
+      description:
+        "Participación en torneos semestrales para los alumnos de la academia, según división.",
+    },
+    {
+      title: "Protección",
+      description:
+        "Ficha médica, documentación correspondiente y cobertura general para accidentes dentro de la cancha según el esquema del proyecto.",
+    },
+    {
+      title: "Gimnasio",
+      description:
+        "Fortalecimiento físico y preparación integral para un mejor rendimiento.",
+    },
+  ],
+  quote: "Tu hijo no solo viene a entrenar. Viene a formar parte de Madison S.C.",
+} as const;
+
+export const investment = {
+  overline: "Inversión · Plan Semestral",
+  title: "UNA INVERSIÓN EN|SU PRESENTE,|UN *GRAN FUTURO.*",
+  enrollment: { amount: "$80", detail: "Matrícula · pago único semestral" },
+  monthly: { amount: "$25", detail: "Mensualidad · cada mes durante 6 meses" },
+  includesTitle: "¿Qué incluye?",
+  includes: [
+    "Uniforme completo (camiseta, short y medias)",
+    "Uniforme de calentamiento (chándal oficial)",
+    "Kit de bienvenida (mochila, toma todo y llavero)",
+    "Torneo (participación semestral en torneos para los alumnos de la academia, según división)",
+    "Diploma y reconocimiento (certificado semestral, reconocimientos y celebración de grado)",
+    "Entrenamientos (sesiones planificadas por categoría e intensidad)",
+    "Material deportivo (balones, conos, petos y más)",
+    "Entorno seguro (ficha médica, documentación correspondiente y cobertura general para accidentes dentro de la cancha según el esquema del proyecto)",
+  ],
+  quote: "Todo lo que necesita para crecer como jugador y como persona",
+  ctaMessage:
+    "Hola Madison SC, quiero información sobre el Plan Semestral de la academia (categorías 11-16 años).",
 } as const;
 
 export const stages: Stage[] = [
   {
     slug: "formacion",
     name: "Formación",
-    tag: "Primeros pasos",
+    tag: "11-16 años · Base",
     summary:
-      "Aprender las bases del fútbol en un entorno positivo, dinámico y formativo.",
+      "Construir las bases técnicas y los hábitos en un entorno seguro y formativo.",
     description:
-      "Una etapa pensada para descubrir el juego, construir confianza y disfrutar del fútbol en equipo. El foco está en los fundamentos, la coordinación y los hábitos.",
+      "Una etapa para consolidar fundamentos, coordinación y comprensión del juego, siempre con los valores humanos como eje del proceso.",
     image: images.formacion,
     imageAlt:
       "Jugadores de Madison SC practicando en círculo durante un entrenamiento.",
     bullets: [
-      "Iniciación deportiva",
-      "Fundamentos técnicos",
-      "Juego y diversión",
-      "Hábitos y valores",
+      "Fundamentos técnicos y tácticos",
+      "Coordinación y preparación física",
+      "Valores humanos y convivencia",
+      "Juego y comprensión del juego",
     ],
     whatsappMessage:
-      "Hola Madison SC, quiero información sobre la etapa de Formación.",
+      "Hola Madison SC, quiero información sobre la etapa de Formación (categorías 11-16 años).",
   },
   {
     slug: "desarrollo",
     name: "Desarrollo",
-    tag: "Evolución",
+    tag: "11-16 años · Progresión",
     summary:
-      "Potenciamos habilidades, inteligencia de juego y confianza dentro de la cancha.",
+      "Trabajo progresivo orientado a la comprensión del juego y al crecimiento individual.",
     description:
-      "Cada deportista profundiza su técnica y amplía su lectura del juego. Se trabaja la toma de decisiones, la intensidad y la autonomía dentro del campo.",
+      "Cada deportista profundiza su técnica, fortalece su preparación física y amplía su toma de decisiones dentro del campo.",
     image: images.desarrollo,
     imageAlt:
       "Jugador de Madison SC controlando el balón durante una sesión de entrenamiento.",
     bullets: [
-      "Técnica y crecimiento",
-      "Inteligencia de juego",
-      "Confianza individual",
+      "Técnica y táctica progresivas",
+      "Preparación física y prevención",
+      "Toma de decisiones",
       "Juego colectivo",
     ],
     whatsappMessage:
-      "Hola Madison SC, quiero información sobre la etapa de Desarrollo.",
+      "Hola Madison SC, quiero información sobre la etapa de Desarrollo (categorías 11-16 años).",
   },
   {
     slug: "competencia",
     name: "Competencia",
-    tag: "Desafío",
+    tag: "11-16 años · Torneos",
     summary:
-      "Preparamos deportistas para competir con disciplina, carácter y juego en equipo.",
+      "Aplicación de los aprendizajes en torneos semestrales y situaciones reales de juego.",
     description:
-      "La etapa de mayor exigencia: preparación para competir, mantener la concentración y representar los colores del club con orgullo y responsabilidad.",
+      "La etapa de mayor exigencia: competir con disciplina y carácter, representar al club y proyectarse hacia las divisiones formativas.",
     image: images.competencia,
     imageAlt:
       "Jugador de Madison SC preparándose para competir en la cancha.",
     bullets: [
-      "Alto compromiso",
-      "Preparación para competir",
-      "Carácter y disciplina",
-      "Representar al club",
+      "Torneos semestrales según división",
+      "Carácter competitivo y disciplina",
+      "Fortalecimiento en gimnasio",
+      "Proyección a divisiones formativas",
     ],
     whatsappMessage:
-      "Hola Madison SC, quiero información sobre la etapa de Competencia.",
+      "Hola Madison SC, quiero información sobre la etapa de Competencia (categorías 11-16 años).",
   },
 ];
 
 export const statements = {
-  overline: "No solo jugamos para ganar",
-  quote: "NO SOLO JUGAMOS|PARA *GANAR.*|JUGAMOS PARA CRECER.",
-  caption: "Madison Sporting Club · Quito",
+  overline: "Formar jugadores, formar personas",
+  quote: "EL JUGADOR ES|*PERSONA* ANTES QUE|UN *RESULTADO.*",
+  caption: "Madison Sporting Club · Quito Norte",
 } as const;
-
-export const news: NewsItem[] = [
-  {
-    slug: "pasion-por-el-futbol",
-    category: "Club",
-    dateLabel: "Actualidad",
-    title: "La pasión por el fútbol nos mueve",
-    excerpt:
-      "Conoce la identidad, los valores y el compromiso que impulsan a Madison SC.",
-    image: "/images/noticia-01.jpg",
-    imageAlt:
-      "Equipo de Madison SC reunido en la cancha antes de entrenar.",
-    body: [
-      "En Madison SC el fútbol es el punto de encuentro. Cada semana, jugadores, familias y cuerpo técnico comparten entrenamientos, partidos y conversaciones que fortalecen la comunidad.",
-      "La identidad del club se construye con disciplina, respeto y trabajo en equipo. Esos valores acompañan a los deportistas dentro y fuera de la cancha.",
-      "Este espacio reúne las historias y novedades del club. Pronto compartiremos más detalles sobre la temporada, los equipos y las actividades abiertas a la comunidad.",
-    ],
-    draft: true,
-  },
-  {
-    slug: "cada-entrenamiento-cuenta",
-    category: "Academia",
-    dateLabel: "Formación",
-    title: "Cada entrenamiento cuenta",
-    excerpt:
-      "Un espacio para aprender, crecer y disfrutar el fútbol en equipo.",
-    image: "/images/noticia-02.jpg",
-    imageAlt:
-      "Entrenador de Madison SC explicando una consigna a sus jugadores.",
-    body: [
-      "La formación deportiva avanza sesión a sesión. En cada entrenamiento se trabaja la técnica, la lectura del juego y la confianza individual, siempre con el equipo como referencia.",
-      "El objetivo no es solo mejorar con el balón: también se busca formar hábitos, respeto y capacidad para resolver situaciones bajo presión.",
-      "Las etapas de Formación, Desarrollo y Competencia permiten que cada deportista avance a su ritmo, con objetivos claros y acompañamiento cercano.",
-    ],
-    draft: true,
-  },
-  {
-    slug: "un-club-que-se-construye-juntos",
-    category: "Comunidad",
-    dateLabel: "Nuestro equipo",
-    title: "Un club que se construye juntos",
-    excerpt:
-      "Familias, deportistas y cuerpo técnico forman parte de una misma comunidad.",
-    image: "/images/noticia-03.jpg",
-    imageAlt:
-      "Jugadores de Madison SC caminando juntos en la cancha.",
-    body: [
-      "Madison SC es más que un equipo: es una comunidad que comparte el fútbol como herramienta de crecimiento. Las familias son parte fundamental de ese proceso.",
-      "Acompañar, escuchar y celebrar los avances son gestos que sostienen el proyecto. La comunidad se construye en cada entrenamiento y en cada encuentro.",
-      "Pronto habrá más espacios para compartir: actividades, jornadas y novedades para quienes forman parte del club.",
-    ],
-    draft: true,
-  },
-];
 
 export const gallery: GalleryItem[] = [
   {
@@ -438,9 +444,9 @@ export const contactPage = {
   overline: "El siguiente paso es tuyo",
   title: "*HABLEMOS.*",
   intro:
-    "¿Quieres conocer la academia, sumarte al club o resolver una duda? Escríbenos por WhatsApp y te respondemos directamente.",
+    "¿Quieres inscribir a tu hijo en la academia (11-16 años) o resolver una duda? Escríbenos por WhatsApp y te respondemos directamente.",
   whatsappMessage:
-    "Hola Madison SC, quiero conocer más sobre el club y la academia.",
+    "Hola Madison SC, quiero información sobre la academia (categorías 11-16 años).",
   whatsappCta: "Hablemos por WhatsApp",
   steps: [
     "Elige el motivo de tu mensaje.",

@@ -33,8 +33,10 @@ export const metadata: Metadata = {
   keywords: [
     "fútbol",
     "academia de fútbol",
+    "categorías 11-16 años",
     "formación deportiva",
-    "Quito",
+    "Quito Norte",
+    "Cancha México",
     "Ecuador",
     "Madison Sporting Club",
   ],

@@ -45,9 +45,9 @@ export function Footer() {
         </Link>
 
         <p>
-          FORMAMOS DEPORTISTAS.
+          FORMAMOS JUGADORES.
           <br />
-          <em>CONSTRUIMOS FUTURO.</em>
+          <em>FORMAMOS PERSONAS.</em>
         </p>
 
         <a className="back-top" href="#contenido">
@@ -73,6 +73,8 @@ export function Footer() {
             {contact.city}
             <br />
             {contact.address}
+            <br />
+            {contact.schedule}
           </p>
           <a
             className="footer-wa"

@@ -113,43 +113,6 @@ const PHOTO_JOBS = [
     position: "centre",
   },
 
-  // Noticias
-  {
-    src: "equipo.jpg",
-    out: "noticias-hero.jpg",
-    width: 1920,
-    height: 1080,
-    position: "centre",
-  },
-  {
-    src: "equipo.jpg",
-    out: "noticias-hero-mobile.jpg",
-    width: 1200,
-    height: 1500,
-    position: "centre",
-  },
-  {
-    src: "equipo.jpg",
-    out: "noticia-01.jpg",
-    width: 1600,
-    height: 1200,
-    position: "centre",
-  },
-  {
-    src: "escuchando a entrenador.png",
-    out: "noticia-02.jpg",
-    width: 1080,
-    height: 810,
-    position: "bottom",
-  },
-  {
-    src: "equipo convivencia.PNG",
-    out: "noticia-03.jpg",
-    width: 1122,
-    height: 842,
-    position: "bottom",
-  },
-
   // Contacto
   {
     src: "equipo escuchando.png",

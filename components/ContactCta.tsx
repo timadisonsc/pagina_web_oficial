@@ -1,4 +1,4 @@
-import { contactPage, images, whatsappUrl } from "@/lib/content";
+import { contact, contactPage, images, whatsappUrl } from "@/lib/content";
 import { AccentTitle } from "./AccentTitle";
 import { ResponsivePicture } from "./ResponsivePicture";
 import { WhatsAppIcon } from "./WhatsAppIcon";
@@ -37,6 +37,7 @@ export function ContactCta({
           <WhatsAppIcon size={18} />
           {contactPage.whatsappCta}
         </a>
+        <p className="cta-number">Contáctanos: {contact.whatsapp.display}</p>
       </div>
     </section>
   );

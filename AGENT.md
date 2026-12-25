@@ -6,7 +6,7 @@ Guía obligatoria para cualquier agente o desarrollador que trabaje en este repo
 
 Sitio web institucional **multipágina** de Madison Sporting Club (Quito, Ecuador) para:
 
-- **Dar a conocer el club**: identidad, academia, noticias, galería y contacto.
+- **Dar a conocer el club**: identidad, academia (11-16 años), inversión, galería y contacto.
 - **Ser visualmente atractivo**: diseño deportivo, editorial y de alto impacto (negro, dorado y blanco).
 - **Facilitar el contacto por WhatsApp** de forma clara y sin fricción.
 - **Ser seguro**: sin vectores de inyección, sin exposición de datos personales y con cabeceras de seguridad.
@@ -43,9 +43,7 @@ app/
 ├─ layout.tsx              # layout raíz, metadata global, fuentes
 ├─ page.tsx                # Inicio
 ├─ club/page.tsx           # El club
-├─ academia/page.tsx       # Academia
-├─ noticias/page.tsx       # Listado
-├─ noticias/[slug]/page.tsx# Detalle de noticia
+├─ academia/page.tsx       # Academia, experiencia e inversión
 ├─ galeria/page.tsx        # Galería completa
 ├─ contacto/page.tsx       # Contacto / WhatsApp
 ├─ sitemap.ts
@@ -58,7 +56,7 @@ public/images/             # Imágenes locales optimizadas
 
 Reglas:
 
-- **Todo el contenido editable** (textos, categorías, noticias, galería, teléfono) va en `lib/content.ts`, tipado.
+- **Todo el contenido editable** (textos, categorías, etapas, inversión, galería, teléfono) va en `lib/content.ts`, tipado.
 - No duplicar URLs de imágenes ni datos de contacto dentro de los componentes.
 - Componentes pequeños y reutilizables; evitar un `page.tsx` monolítico.
 
@@ -73,11 +71,11 @@ Reglas:
 ## 5. Contenido
 
 - Idioma: **español (es-EC)**. Tono cercano, motivador y deportivo.
-- El contenido actual es **provisional**: no inventar datos institucionales verificados (dirección, entrenadores, precios, horarios, edades).
-- Los campos pendientes se marcan con `TODO` en `lib/content.ts` y se muestran como placeholders claros.
+- El contenido institucional (categorías 11-16 años, horarios, lugar, inversión y WhatsApp) proviene del club; no inventar datos adicionales (entrenadores, historia, dominio definitivo).
+- Los campos pendientes se marcan con `TODO` en `lib/content.ts`.
 - No publicar imágenes de menores sin consentimiento verificado.
 
-## 6. Imágenes — 21 archivos
+## 6. Imágenes
 
 Todas locales en `public/images/`, optimizadas (WebP/AVIF), servidas con `next/image`.
 
@@ -92,7 +90,6 @@ Todas locales en `public/images/`, optimizadas (WebP/AVIF), servidas con `next/i
 | `academia-formacion.jpg` | Etapa Formación | 1200×900 |
 | `academia-desarrollo.jpg` | Etapa Desarrollo | 1200×900 |
 | `academia-competencia.jpg` | Etapa Competencia | 1200×900 |
-| `noticia-01.jpg` … `noticia-03.jpg` | Noticias y detalle | 1200×900 |
 | `galeria-01.jpg` … `galeria-08.jpg` | Galería | 1 vertical 1200×1600 + 1 panorámica 1600×900 mínimo |
 | `contacto.jpg` | Página contacto | 1600×900, sujeto a la derecha |
 
@@ -106,7 +103,7 @@ Reglas de imágenes:
 ## 7. Contacto por WhatsApp
 
 - **No hay formulario de email.** El contacto es exclusivamente por WhatsApp.
-- Número y mensaje base en `lib/content.ts`, marcados con `TODO` hasta tenerlos.
+- Número oficial `+593 98 086 5470` y mensaje base en `lib/content.ts`.
 - Construir enlaces con el formato:
   `https://wa.me/<numero>?text=<mensaje%20codificado>`
 - Incluir: botón flotante global, CTA en `/contacto` y botón por etapa de academia con mensaje pre-rellenado.
@@ -188,7 +185,7 @@ Reglas de imágenes:
 
 - [ ] `npm run build` sin errores.
 - [ ] Navegación multipágina funcionando con estado activo.
-- [ ] WhatsApp operativo (con número placeholder claramente marcado).
+- [ ] WhatsApp operativo con el número oficial del club.
 - [ ] Imágenes locales optimizadas con `next/image` y `alt` correctos.
 - [ ] Cabeceras de seguridad configuradas.
 - [ ] Sin secretos ni `.next/` en el repositorio.

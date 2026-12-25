@@ -116,13 +116,6 @@ export default function ContactoPage() {
             </a>
 
             <p className="contact-number">{contact.whatsapp.display}</p>
-
-            {contact.whatsapp.isPlaceholder && (
-              <p className="muted-note">
-                Número provisional de demostración. TODO: reemplazar por el
-                número oficial del club.
-              </p>
-            )}
           </div>
 
           <div className="contact-card">
@@ -135,20 +128,15 @@ export default function ContactoPage() {
               <br />
               {contact.address}
             </p>
-            <p className="muted-note">
-              TODO: dirección exacta y enlace de mapa.
-            </p>
           </div>
 
           <div className="contact-card">
             <span className="contact-icon">
               <Clock aria-hidden="true" />
             </span>
-            <h2>Horarios</h2>
+            <h2>Entrenamientos</h2>
+            <p>Categorías 11-16 años</p>
             <p>{contact.schedule}</p>
-            <p className="muted-note">
-              TODO: horarios oficiales de atención y entrenamientos.
-            </p>
           </div>
         </div>
       </section>

@@ -502,12 +502,17 @@ p em {
 }
 
 .intro,
-.news,
 .gallery-section,
 .academia-intro,
 .stages-section,
+.experience-section,
 .contact-section {
   background: var(--light);
+}
+
+.investment-section {
+  background: var(--black);
+  color: #fff;
 }
 
 .steps-section {
@@ -563,6 +568,8 @@ p em {
 .section-heading h2,
 .academia-intro h2,
 .stages-section h2,
+.experience-section h2,
+.investment-section h2,
 .split-content h2,
 .commitments h2,
 .method-card h2,
@@ -579,6 +586,8 @@ p em {
 .section-heading h2,
 .academia-intro h2,
 .stages-section h2,
+.experience-section h2,
+.investment-section h2,
 .commitments h2 {
   margin: 0;
   font-weight: 900;
@@ -591,6 +600,8 @@ p em {
 .section-heading h2 em,
 .academia-intro h2 em,
 .stages-section h2 em,
+.experience-section h2 em,
+.investment-section h2 em,
 .split-content h2 em,
 .method-card h2 em,
 .stage-body h2 em,
@@ -812,7 +823,7 @@ p em {
 }
 
 /* ------------------------------------------------------------------ */
-/* Noticias                                                            */
+/* Encabezado de sección                                               */
 /* ------------------------------------------------------------------ */
 
 .section-heading {
@@ -829,129 +840,6 @@ p em {
 
 .section-heading h2 {
   font-size: clamp(48px, 6vw, 86px);
-}
-
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
-}
-
-.news-grid > * {
-  min-width: 0;
-}
-
-.news-card {
-  height: 100%;
-}
-
-.news-card-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.news-image {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #ddd;
-}
-
-.news-image img {
-  object-fit: cover;
-  transition: transform 0.5s var(--ease);
-}
-
-.news-card-link:hover .news-image img {
-  transform: scale(1.05);
-}
-
-.news-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(8, 10, 13, 0.55), transparent 55%);
-  pointer-events: none;
-}
-
-.news-tag,
-.news-index {
-  position: absolute;
-  z-index: 1;
-  bottom: 16px;
-  color: #fff;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.news-tag {
-  left: 16px;
-  padding: 7px 10px;
-  background: var(--gold);
-  color: #111;
-  text-transform: uppercase;
-}
-
-.news-index {
-  right: 16px;
-  font-family: var(--display);
-  font-size: 24px;
-  line-height: 1;
-}
-
-.news-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding-top: 20px;
-}
-
-.news-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  color: #9a9a92;
-  font-size: 9px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-
-.news-card h3 {
-  max-width: 280px;
-  margin-bottom: 10px;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 26px;
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.news-card p {
-  max-width: 310px;
-  margin-bottom: 16px;
-  color: #777;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.round-arrow {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  margin-top: auto;
-  border: 1px solid #c9c9c2;
-  border-radius: 50%;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.news-card-link:hover .round-arrow {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #111;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1019,6 +907,259 @@ p em {
   letter-spacing: 3px;
   color: #ccc;
   text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ */
+/* Datos clave, valores, proyección, experiencia e inversión            */
+/* ------------------------------------------------------------------ */
+
+.facts-band {
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 7vw, 120px);
+  background: var(--black);
+  color: #fff;
+  border-bottom: 1px solid rgba(217, 182, 83, 0.28);
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 3vw, 36px);
+}
+
+.fact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.fact-card:last-child {
+  border-right: 0;
+}
+
+.fact-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(217, 182, 83, 0.55);
+  border-radius: 50%;
+  color: var(--gold);
+  flex: none;
+}
+
+.fact-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fact-copy small {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.fact-copy b {
+  margin-top: 4px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.values-quote {
+  margin: clamp(36px, 5vw, 56px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--light-line);
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #17191c;
+}
+
+.pathway-list {
+  display: flex;
+  flex-direction: column;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pathway-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pathway-list li > span {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+}
+
+.pathway-list li > b {
+  flex: 1;
+  font-family: var(--display);
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.pathway-list li > svg {
+  color: var(--gold);
+  flex: none;
+}
+
+.split-content .pathway-quote {
+  margin-top: 22px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--gold);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: clamp(36px, 5vw, 54px);
+}
+
+.experience-card {
+  padding: 28px 24px;
+  border: 1px solid var(--light-line);
+  background: #fff;
+}
+
+.experience-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--gold);
+}
+
+.experience-card h2 {
+  margin: 16px 0 8px;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.experience-card p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.section-quote {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 24px;
+  border-top: 1px solid var(--light-line);
+}
+
+.section-quote p {
+  max-width: 900px;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(26px, 3.6vw, 48px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: #17191c;
+}
+
+.investment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 90px);
+  align-items: start;
+  margin-top: clamp(32px, 5vw, 52px);
+}
+
+.price-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 32px 0 28px;
+}
+
+.price-card {
+  padding: 26px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.price-card span {
+  display: block;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(50px, 6vw, 76px);
+  line-height: 0.95;
+  color: var(--gold);
+}
+
+.price-card p {
+  margin: 12px 0 0;
+  color: #c3c5c7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.investment-includes ul {
+  display: flex;
+  flex-direction: column;
+  margin: 20px 0 28px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.investment-includes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d1d1d1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.investment-includes li > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--gold);
+}
+
+.investment-quote {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.8vw, 34px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--gold) !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1247,6 +1388,15 @@ p em {
 
 .cta-content .btn {
   margin-top: 22px;
+}
+
+.cta-number {
+  margin: 14px 0 0 !important;
+  font-family: var(--display);
+  font-size: 20px !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold) !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -2113,7 +2263,8 @@ p em {
     border-bottom: 0;
   }
 
-  .method-grid {
+  .method-grid,
+  .experience-grid {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -2214,7 +2365,8 @@ p em {
 
   .split-section,
   .stage-card,
-  .mission-grid {
+  .mission-grid,
+  .investment-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2229,10 +2381,6 @@ p em {
 
   .commitments ul {
     grid-template-columns: 1fr;
-  }
-
-  .news-grid {
-    grid-template-columns: 1fr 1fr;
   }
 
   .gallery-grid {
@@ -2354,14 +2502,6 @@ p em {
     margin: 38px 0 45px;
   }
 
-  .intro h2,
-  .section-heading h2,
-  .academia-intro h2,
-  .stages-section h2,
-  .commitments h2 {
-    font-size: clamp(46px, 13vw, 74px);
-  }
-
   .intro-copy .lead {
     font-size: 18px;
   }
@@ -2418,15 +2558,6 @@ p em {
 
   .section-heading .text-link {
     margin-top: 0;
-  }
-
-  .news-grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .news-card h3 {
-    font-size: 28px;
   }
 
   .statement {
@@ -2513,8 +2644,30 @@ p em {
     padding: 0 6% 60px;
   }
 
-  .method-grid {
+  .method-grid,
+  .facts-grid,
+  .experience-grid {
     grid-template-columns: 1fr;
+  }
+
+  .fact-card {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 12px 0;
+  }
+
+  .fact-card:last-child {
+    border-bottom: 0;
+  }
+
+  .intro h2,
+  .section-heading h2,
+  .academia-intro h2,
+  .stages-section h2,
+  .experience-section h2,
+  .investment-section h2,
+  .commitments h2 {
+    font-size: clamp(46px, 13vw, 74px);
   }
 
   .stage-list {

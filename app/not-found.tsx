@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Home } from "lucide-react";
+import { ArrowRight, Home } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
 import { ContactCta } from "@/components/ContactCta";
 
@@ -20,8 +20,8 @@ export default function NotFound() {
           <Link className="btn btn-gold" href="/">
             <Home size={16} aria-hidden="true" /> VOLVER AL INICIO
           </Link>
-          <Link className="btn btn-outline" href="/noticias">
-            <ArrowLeft size={16} aria-hidden="true" /> VER NOTICIAS
+          <Link className="btn btn-outline" href="/galeria">
+            <ArrowRight size={16} aria-hidden="true" /> VER GALERÍA
           </Link>
         </div>
       </section>
