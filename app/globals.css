@@ -5,6 +5,7 @@
   --panel: #111419;
   --gold: #d9b653;
   --gold-soft: #a9852c;
+  --gold-ink: #8a6a1e;
   --white: #f7f7f4;
   --light: #f5f5f1;
   --muted: #a5a7aa;
@@ -985,13 +986,17 @@ p em {
   color: #17191c;
 }
 
+.split-content .section-kicker {
+  color: #666;
+}
+
 .pathway-list {
   display: flex;
   flex-direction: column;
   margin: 24px 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid var(--light-line);
 }
 
 .pathway-list li {
@@ -999,7 +1004,7 @@ p em {
   align-items: center;
   gap: 14px;
   padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid var(--light-line);
 }
 
 .pathway-list li > span {
@@ -1007,7 +1012,7 @@ p em {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .pathway-list li > b {
@@ -1017,11 +1022,11 @@ p em {
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #fff;
+  color: #17191c;
 }
 
 .pathway-list li > svg {
-  color: var(--gold);
+  color: var(--gold-ink);
   flex: none;
 }
 
@@ -1029,7 +1034,7 @@ p em {
   margin-top: 22px;
   font-weight: 700;
   font-size: 15px;
-  color: var(--gold);
+  color: var(--gold-ink);
 }
 
 .experience-grid {
@@ -2181,16 +2186,22 @@ p em {
 /* WhatsApp flotante                                                   */
 /* ------------------------------------------------------------------ */
 
-.wa-float {
+.wa-float-wrap {
   position: fixed;
   right: clamp(16px, 3vw, 28px);
   bottom: clamp(16px, 3vw, 28px);
   z-index: 120;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 999px;
+  justify-content: center;
+}
+
+.wa-float {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
   background: #25d366;
   color: #07120b;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
@@ -2202,22 +2213,34 @@ p em {
   background: #3ee27c;
 }
 
+.wa-float:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .wa-float-label {
-  max-width: 0;
-  overflow: hidden;
-  padding: 0;
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 9px 13px;
+  border: 1px solid rgba(217, 182, 83, 0.45);
+  border-radius: 4px;
+  background: var(--black);
+  color: var(--gold);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: max-width 0.3s var(--ease), padding 0.3s;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-.wa-float:hover .wa-float-label,
-.wa-float:focus-visible .wa-float-label {
-  max-width: 120px;
-  padding-right: 4px;
+.wa-float-wrap:hover .wa-float-label,
+.wa-float:focus-visible + .wa-float-label {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* ------------------------------------------------------------------ */
@@ -2755,7 +2778,10 @@ p em {
   }
 
   .wa-float {
+    width: auto;
+    height: auto;
     padding: 13px;
+    border-radius: 999px;
   }
 
   .wa-float-label {

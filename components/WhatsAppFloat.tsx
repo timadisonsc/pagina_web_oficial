@@ -3,15 +3,19 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function WhatsAppFloat() {
   return (
-    <a
-      className="wa-float"
-      href={whatsappUrl()}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Escríbenos por WhatsApp"
-    >
-      <WhatsAppIcon size={27} />
-      <span className="wa-float-label">Escríbenos</span>
-    </a>
+    <div className="wa-float-wrap">
+      <a
+        className="wa-float"
+        href={whatsappUrl()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Escríbenos por WhatsApp"
+      >
+        <WhatsAppIcon size={27} />
+      </a>
+      <span className="wa-float-label" aria-hidden="true">
+        Escríbenos
+      </span>
+    </div>
   );
 }
