@@ -79,7 +79,7 @@ export default function ContactoPage() {
             alt="Equipo de Madison SC reunido con su entrenador en la cancha"
             priority
             desktopSizes="100vw"
-            mobileSizes="130vw"
+            mobileSizes="100vw"
           />
         </div>
         <div className="page-hero-content">

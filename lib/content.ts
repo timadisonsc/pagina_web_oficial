@@ -74,6 +74,7 @@ export type KitItem = {
   name: string;
   english: string;
   label: string;
+  poster: string;
   palette: {
     accent: string;
     glow: string;
@@ -592,6 +593,7 @@ export const kitsShowcase = {
       name: "Local",
       english: "Home",
       label: "Equipación Local",
+      poster: "/images/uniformes/local-poster.webp",
       palette: {
         accent: "#d9b653",
         glow: "rgba(217, 182, 83, 0.30)",
@@ -648,6 +650,7 @@ export const kitsShowcase = {
       name: "Alterno",
       english: "Away",
       label: "Equipación Alterna",
+      poster: "/images/uniformes/alterno-poster.webp",
       palette: {
         accent: "#d9b653",
         glow: "rgba(148, 184, 232, 0.28)",
@@ -704,6 +707,7 @@ export const kitsShowcase = {
       name: "Arquero Local",
       english: "Goalkeeper · Home",
       label: "Equipación Arquero Local",
+      poster: "/images/uniformes/arquero-local-poster.webp",
       palette: {
         accent: "#57b8df",
         glow: "rgba(87, 184, 223, 0.32)",
@@ -760,6 +764,7 @@ export const kitsShowcase = {
       name: "Arquero Alterno",
       english: "Goalkeeper · Away",
       label: "Equipación Arquero Alterna",
+      poster: "/images/uniformes/arquero-alterno-poster.webp",
       palette: {
         accent: "#b078f0",
         glow: "rgba(123, 53, 184, 0.38)",

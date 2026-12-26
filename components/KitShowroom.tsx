@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Play, RotateCw } from "lucide-react";
 import { AccentTitle } from "@/components/AccentTitle";
 import { Reveal } from "@/components/Reveal";
 import { SectionKicker } from "@/components/SectionKicker";
@@ -20,36 +21,11 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
-function waitForVideoFrame(video: HTMLVideoElement): Promise<void> {
-  return new Promise((resolve) => {
-    if (video.readyState >= 2) {
-      resolve();
-      return;
-    }
-
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      video.removeEventListener("loadeddata", finish);
-      video.removeEventListener("canplay", finish);
-      video.removeEventListener("error", finish);
-      window.clearTimeout(timer);
-      resolve();
-    };
-
-    const timer = window.setTimeout(finish, 5000);
-    video.addEventListener("loadeddata", finish);
-    video.addEventListener("canplay", finish);
-    video.addEventListener("error", finish);
-  });
-}
-
 type KitCollectionCardProps = {
   kit: KitItem;
   index: number;
   isActive: boolean;
-  isSectionReady: boolean;
+  canHover: boolean;
   reduceMotion: boolean;
   onSelect: (index: number) => void;
 };
@@ -58,27 +34,60 @@ function KitCollectionCard({
   kit,
   index,
   isActive,
-  isSectionReady,
+  canHover,
   reduceMotion,
   onSelect,
 }: KitCollectionCardProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hoverTimerRef = useRef<number | null>(null);
+  const [previewSrc, setPreviewSrc] = useState<string | undefined>(undefined);
+  const [previewReady, setPreviewReady] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const firstShot = kit.shots[0];
 
   const startPreview = useCallback(() => {
-    if (reduceMotion) return;
-    const video = videoRef.current;
-    if (!video) return;
-    const promise = video.play();
-    if (promise && typeof promise.catch === "function") {
-      promise.catch(() => {});
+    if (!canHover || reduceMotion) return;
+    setIsHovering(true);
+
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
     }
-  }, [reduceMotion]);
+
+    // Espera breve para evitar descargas accidentales al mover el cursor sobre la grilla
+    hoverTimerRef.current = window.setTimeout(() => {
+      hoverTimerRef.current = null;
+      if (!previewSrc) {
+        setPreviewSrc(firstShot.video);
+        return;
+      }
+      const video = videoRef.current;
+      if (video) {
+        const promise = video.play();
+        if (promise && typeof promise.catch === "function") {
+          promise.catch(() => {});
+        }
+      }
+    }, 220);
+  }, [canHover, firstShot.video, previewSrc, reduceMotion]);
 
   const stopPreview = useCallback(() => {
+    setIsHovering(false);
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
     const video = videoRef.current;
-    if (!video) return;
-    video.pause();
+    if (video) {
+      video.pause();
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current !== null) {
+        window.clearTimeout(hoverTimerRef.current);
+      }
+    };
   }, []);
 
   const cardStyle: KitCssVars = {
@@ -103,15 +112,35 @@ function KitCollectionCard({
         aria-label={`Ver ${kit.label} en la colección en movimiento`}
       >
         <span className="kit-card-media">
-          <video
-            ref={videoRef}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            src={isSectionReady ? `${firstShot.video}#t=0.001` : undefined}
-            aria-hidden="true"
+          <Image
+            src={kit.poster}
+            alt={kit.label}
+            fill
+            quality={80}
+            sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 25vw"
+            className="kit-card-poster"
           />
+          {previewSrc && (
+            <video
+              ref={videoRef}
+              className={previewReady && isHovering ? "is-ready" : undefined}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              src={previewSrc}
+              onLoadedData={(event) => {
+                setPreviewReady(true);
+                if (isHovering) {
+                  const promise = event.currentTarget.play();
+                  if (promise && typeof promise.catch === "function") {
+                    promise.catch(() => {});
+                  }
+                }
+              }}
+              aria-hidden="true"
+            />
+          )}
           <span className="kit-card-num">{kit.number}</span>
           <span className="kit-card-play">360°</span>
         </span>
@@ -133,26 +162,22 @@ export function KitShowroom() {
   const reduceMotion = Boolean(useReducedMotion());
   const kits = kitsShowcase.kits;
 
-  const collectionSectionRef = useRef<HTMLElement | null>(null);
   const showroomSectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const videoARef = useRef<HTMLVideoElement | null>(null);
-  const videoBRef = useRef<HTMLVideoElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const [isSectionReady, setIsSectionReady] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+  const [isShowroomReady, setIsShowroomReady] = useState(false);
   const [kitIndex, setKitIndex] = useState(0);
   const [shotIndex, setShotIndex] = useState(0);
-  const [activeSlot, setActiveSlot] = useState<0 | 1>(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [isScrubbing, setIsScrubbing] = useState(false);
-  const [sweepKey, setSweepKey] = useState(0);
+  const [retryKey, setRetryKey] = useState(0);
 
-  const activeSlotRef = useRef<0 | 1>(0);
-  const currentKeyRef = useRef("");
-  const loadTokenRef = useRef(0);
-  const cleanupTimerRef = useRef<number | null>(null);
   const pendingSyncTimeRef = useRef<number | undefined>(undefined);
   const scrubRef = useRef<{
     active: boolean;
@@ -169,8 +194,13 @@ export function KitShowroom() {
   const currentKit = kits[kitIndex];
   const currentShot = currentKit.shots[shotIndex];
 
-  const getActiveVideo = useCallback((): HTMLVideoElement | null => {
-    return activeSlotRef.current === 0 ? videoARef.current : videoBRef.current;
+  useEffect(() => {
+    if (typeof window === "undefined" || !("matchMedia" in window)) return;
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+    setCanHover(mq.matches);
+    const onChange = (event: MediaQueryListEvent) => setCanHover(event.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const safePlay = useCallback((video: HTMLVideoElement | null) => {
@@ -189,133 +219,60 @@ export function KitShowroom() {
     }
   }, []);
 
-  // Activa la carga de videos cuando el usuario se aproxima a #uniformes o entra directo por ancla
+  // Activa la descarga del video únicamente cuando el usuario se acerca al visor 360°
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (
       window.location.hash === "#uniformes" ||
       window.location.hash === "#coleccion"
     ) {
-      setIsSectionReady(true);
+      setIsShowroomReady(true);
       return;
     }
 
-    const node = collectionSectionRef.current;
+    const node = showroomSectionRef.current;
     if (!node || !("IntersectionObserver" in window)) {
-      setIsSectionReady(true);
+      setIsShowroomReady(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setIsSectionReady(true);
+          setIsShowroomReady(true);
           observer.disconnect();
         }
       },
-      { rootMargin: "320px 0px" },
+      { rootMargin: "220px 0px" },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  // Motor Dual-Buffer: precarga el video entrante y realiza crossfade fluido a velocidad 1.0×
+  // Carga un único video activo bajo demanda sin duplicar descargas en red
   useEffect(() => {
-    if (!isSectionReady) return;
-
-    const videoA = videoARef.current;
-    const videoB = videoBRef.current;
-    if (!videoA || !videoB) return;
-
-    const slots: [HTMLVideoElement, HTMLVideoElement] = [videoA, videoB];
-    const src = currentShot.video;
-    const syncTime = pendingSyncTimeRef.current;
-    pendingSyncTimeRef.current = undefined;
-
-    if (src === currentKeyRef.current) {
-      if (!reduceMotion) safePlay(slots[activeSlotRef.current]);
-      return;
-    }
-
-    const token = ++loadTokenRef.current;
-    if (cleanupTimerRef.current !== null) {
-      window.clearTimeout(cleanupTimerRef.current);
-      cleanupTimerRef.current = null;
-    }
-
-    const incomingIndex: 0 | 1 = activeSlotRef.current === 0 ? 1 : 0;
-    const incoming = slots[incomingIndex];
-    const outgoing = slots[activeSlotRef.current];
+    if (!isShowroomReady) return;
+    const video = videoRef.current;
+    if (!video) return;
 
     setIsLoading(true);
+    setVideoReady(false);
+    setLoadFailed(false);
     setAutoplayBlocked(false);
 
-    try {
-      outgoing.pause();
-      incoming.pause();
-      incoming.muted = true;
-      incoming.src = src;
-      incoming.load();
-    } catch {
-      setIsLoading(false);
-      setAutoplayBlocked(true);
-      return;
-    }
-
-    void waitForVideoFrame(incoming).then(() => {
-      if (token !== loadTokenRef.current) return;
-
-      if (
-        typeof syncTime === "number" &&
-        Number.isFinite(incoming.duration) &&
-        incoming.duration > 0
-      ) {
-        try {
-          incoming.currentTime = clamp(syncTime, 0, incoming.duration - 0.05);
-        } catch {
-          // Algunos navegadores bloquean el seek antes del primer play
-        }
-      }
-
-      incoming.playbackRate = 1;
-      activeSlotRef.current = incomingIndex;
-      currentKeyRef.current = src;
-
-      setActiveSlot(incomingIndex);
-      setSweepKey((value) => value + 1);
-      setIsLoading(false);
-
-      if (!reduceMotion) {
-        safePlay(incoming);
-      }
-    });
-
-    cleanupTimerRef.current = window.setTimeout(() => {
-      if (token !== loadTokenRef.current) return;
-      if (activeSlotRef.current !== incomingIndex) return;
-      try {
-        outgoing.pause();
-        outgoing.removeAttribute("src");
-        outgoing.load();
-      } catch {
-        // Ignorar si el elemento ya fue desmontado
-      }
-    }, 1800);
-
-    return () => {
-      if (cleanupTimerRef.current !== null) {
-        window.clearTimeout(cleanupTimerRef.current);
-        cleanupTimerRef.current = null;
-      }
-    };
-  }, [currentShot.video, isSectionReady, reduceMotion, safePlay]);
+    video.muted = true;
+    video.playbackRate = 1;
+    video.src = currentShot.video;
+    video.load();
+  }, [currentShot.video, isShowroomReady, retryKey]);
 
   const selectKit = useCallback(
     (nextIndex: number, nextShot = 0) => {
       const normalized = ((nextIndex % kits.length) + kits.length) % kits.length;
       const clampedShot = clamp(nextShot, 0, kits[normalized].shots.length - 1);
       pendingSyncTimeRef.current = 0;
+      setIsShowroomReady(true);
       setKitIndex(normalized);
       setShotIndex(clampedShot);
     },
@@ -327,16 +284,15 @@ export function KitShowroom() {
       const shots = kits[kitIndex].shots;
       const normalized = ((nextShot % shots.length) + shots.length) % shots.length;
       if (normalized === shotIndex) return;
-      const activeVideo = getActiveVideo();
-      pendingSyncTimeRef.current = activeVideo?.currentTime ?? 0;
+      pendingSyncTimeRef.current = videoRef.current?.currentTime ?? 0;
+      setIsShowroomReady(true);
       setShotIndex(normalized);
     },
-    [getActiveVideo, kitIndex, kits, shotIndex],
+    [kitIndex, kits, shotIndex],
   );
 
   const handleCollectionSelect = useCallback(
     (index: number) => {
-      setIsSectionReady(true);
       selectKit(index, 0);
       showroomSectionRef.current?.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
@@ -368,8 +324,8 @@ export function KitShowroom() {
       const target = event.target as HTMLElement | null;
       if (target?.closest("button")) return;
 
-      const video = getActiveVideo();
-      if (!video) return;
+      const video = videoRef.current;
+      if (!video || !videoReady) return;
 
       scrubRef.current = {
         active: true,
@@ -387,7 +343,7 @@ export function KitShowroom() {
         // Pointer capture puede no estar disponible en algunos navegadores
       }
     },
-    [getActiveVideo],
+    [videoReady],
   );
 
   const handleStagePointerMove = useCallback(
@@ -395,7 +351,7 @@ export function KitShowroom() {
       const scrub = scrubRef.current;
       if (!scrub.active || scrub.pointerId !== event.pointerId) return;
 
-      const video = getActiveVideo();
+      const video = videoRef.current;
       const stage = stageRef.current;
       if (!video || !stage) return;
 
@@ -412,7 +368,7 @@ export function KitShowroom() {
         // Ignorar errores de seek durante buffering
       }
     },
-    [getActiveVideo],
+    [],
   );
 
   const endScrubbing = useCallback(
@@ -434,10 +390,10 @@ export function KitShowroom() {
       }
 
       if (!reduceMotion) {
-        safePlay(getActiveVideo());
+        safePlay(videoRef.current);
       }
     },
-    [getActiveVideo, reduceMotion, safePlay],
+    [reduceMotion, safePlay],
   );
 
   const specRows = useMemo(
@@ -461,7 +417,6 @@ export function KitShowroom() {
   return (
     <>
       <section
-        ref={collectionSectionRef}
         className="section kits-collection-section"
         id="uniformes"
         aria-label="Indumentaria oficial de Madison Sporting Club"
@@ -485,7 +440,7 @@ export function KitShowroom() {
               kit={kit}
               index={index}
               isActive={index === kitIndex}
-              isSectionReady={isSectionReady}
+              canHover={canHover}
               reduceMotion={reduceMotion}
               onSelect={handleCollectionSelect}
             />
@@ -550,34 +505,75 @@ export function KitShowroom() {
               onLostPointerCapture={endScrubbing}
             >
               <div className="kit-video-bank" aria-hidden="true">
-                <video
-                  ref={videoARef}
-                  className={`kit-video${activeSlot === 0 ? " is-active" : ""}`}
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  onPlay={() => {
-                    if (activeSlotRef.current === 0) setAutoplayBlocked(false);
-                  }}
+                <Image
+                  src={currentKit.poster}
+                  alt=""
+                  fill
+                  quality={80}
+                  sizes="(max-width: 1000px) 100vw, 720px"
+                  className="kit-stage-poster"
                 />
                 <video
-                  ref={videoBRef}
-                  className={`kit-video${activeSlot === 1 ? " is-active" : ""}`}
+                  ref={videoRef}
+                  className={`kit-video${videoReady ? " is-active" : ""}`}
                   muted
                   loop
                   playsInline
-                  preload="auto"
-                  onPlay={() => {
-                    if (activeSlotRef.current === 1) setAutoplayBlocked(false);
+                  preload={isShowroomReady ? "auto" : "none"}
+                  onLoadedData={(event) => {
+                    const video = event.currentTarget;
+                    const syncTime = pendingSyncTimeRef.current;
+                    pendingSyncTimeRef.current = undefined;
+                    if (
+                      typeof syncTime === "number" &&
+                      Number.isFinite(video.duration) &&
+                      video.duration > 0
+                    ) {
+                      try {
+                        video.currentTime = clamp(syncTime, 0, video.duration - 0.05);
+                      } catch {
+                        // Algunos navegadores bloquean el seek antes del primer play
+                      }
+                    }
+                    setVideoReady(true);
+                    setIsLoading(false);
+                    setLoadFailed(false);
+                    if (!reduceMotion && !scrubRef.current.active) {
+                      safePlay(video);
+                    }
+                  }}
+                  onCanPlay={(event) => {
+                    setVideoReady(true);
+                    setIsLoading(false);
+                    if (
+                      !reduceMotion &&
+                      !scrubRef.current.active &&
+                      event.currentTarget.paused
+                    ) {
+                      safePlay(event.currentTarget);
+                    }
+                  }}
+                  onPlaying={() => {
+                    setVideoReady(true);
+                    setIsLoading(false);
+                    setLoadFailed(false);
+                    setAutoplayBlocked(false);
+                  }}
+                  onWaiting={() => {
+                    if (isShowroomReady && !scrubRef.current.active) {
+                      setIsLoading(true);
+                    }
+                  }}
+                  onError={() => {
+                    if (isShowroomReady) {
+                      setIsLoading(false);
+                      setLoadFailed(true);
+                    }
                   }}
                 />
               </div>
 
               <div className="kit-stage-floor" aria-hidden="true" />
-              {sweepKey > 0 && !reduceMotion && (
-                <div key={sweepKey} className="kit-stage-sweep" aria-hidden="true" />
-              )}
 
               <div className="kit-stage-topbar">
                 <span>
@@ -589,7 +585,7 @@ export function KitShowroom() {
               <div className="kit-stage-hint">Arrastra para girar 360°</div>
 
               <div
-                className={`kit-stage-loader${isLoading ? " is-visible" : ""}`}
+                className={`kit-stage-loader${isLoading && !loadFailed ? " is-visible" : ""}`}
                 role="status"
                 aria-live="polite"
               >
@@ -597,14 +593,28 @@ export function KitShowroom() {
                 <p>Cargando render 3D</p>
               </div>
 
-              <div className={`kit-stage-gate${autoplayBlocked ? " is-visible" : ""}`}>
+              <div className={`kit-stage-gate${loadFailed ? " is-visible" : ""}`}>
+                <p>No se pudo cargar el video</p>
+                <button
+                  type="button"
+                  className="btn btn-gold"
+                  onClick={() => setRetryKey((k) => k + 1)}
+                >
+                  <RotateCw size={14} aria-hidden="true" />
+                  Reintentar
+                </button>
+              </div>
+
+              <div
+                className={`kit-stage-gate${autoplayBlocked && !loadFailed ? " is-visible" : ""}`}
+              >
                 <p>El navegador pausó la reproducción</p>
                 <button
                   type="button"
                   className="btn btn-gold"
                   onClick={() => {
                     setAutoplayBlocked(false);
-                    safePlay(getActiveVideo());
+                    safePlay(videoRef.current);
                   }}
                 >
                   <Play size={14} aria-hidden="true" />

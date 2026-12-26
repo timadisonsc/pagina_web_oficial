@@ -47,19 +47,42 @@ const securityHeaders = [
       ]),
 ];
 
+const imageCacheHeaders = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=604800, stale-while-revalidate=2592000",
+  },
+];
+
+const videoCacheHeaders = [
+  {
+    key: "Cache-Control",
+    value: "public, max-age=2592000, stale-while-revalidate=31536000",
+  },
+];
+
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   images: {
-    formats: ["image/webp"],
-    qualities: [75, 85, 90, 95],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048, 3840],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
+    qualities: [75, 80, 85, 90],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
   },
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/images/:path*",
+        headers: imageCacheHeaders,
+      },
+      {
+        source: "/videos/:path*",
+        headers: videoCacheHeaders,
       },
     ];
   },

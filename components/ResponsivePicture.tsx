@@ -23,8 +23,8 @@ export function ResponsivePicture({
   className,
   priority = false,
   desktopSizes = "100vw",
-  mobileSizes = "135vw",
-  quality = 90,
+  mobileSizes = "100vw",
+  quality = 80,
 }: ResponsivePictureProps) {
   const common = {
     alt,

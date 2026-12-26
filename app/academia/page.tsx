@@ -47,7 +47,7 @@ export default function AcademiaPage() {
             alt="Entrenador de Madison SC reunido con sus jugadores en la cancha"
             priority
             desktopSizes="100vw"
-            mobileSizes="130vw"
+            mobileSizes="100vw"
           />
         </div>
         <div className="page-hero-content">

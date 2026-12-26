@@ -18,8 +18,8 @@ const BOARD_OUT = path.resolve("public/images/directiva");
 const LOGO = path.resolve("assets/fuente/madison-logo.png");
 
 const JPEG_OPTIONS = {
-  quality: 92,
-  chromaSubsampling: "4:4:4",
+  quality: 84,
+  chromaSubsampling: "4:2:0",
   mozjpeg: true,
   progressive: true,
 };
@@ -29,8 +29,8 @@ const PHOTO_JOBS = [
   {
     src: "equipo.jpg",
     out: "hero.jpg",
-    width: 2400,
-    height: 1350,
+    width: 1920,
+    height: 1080,
     position: "centre",
   },
   {

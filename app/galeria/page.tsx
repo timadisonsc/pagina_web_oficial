@@ -37,7 +37,7 @@ export default function GaleriaPage() {
             alt="Momentos de Madison Sporting Club en acción"
             priority
             desktopSizes="100vw"
-            mobileSizes="130vw"
+            mobileSizes="100vw"
           />
         </div>
         <div className="page-hero-content">

@@ -38,7 +38,7 @@ export default function ClubPage() {
             alt="Jugadores de Madison SC caminando juntos en la cancha"
             priority
             desktopSizes="100vw"
-            mobileSizes="130vw"
+            mobileSizes="100vw"
           />
         </div>
         <div className="page-hero-content">
@@ -85,7 +85,7 @@ export default function ClubPage() {
             src={images.clubHistory}
             alt="Equipo de Madison SC reunido al atardecer"
             fill
-            quality={90}
+            quality={80}
             sizes="(max-width: 1000px) 100vw, 50vw"
           />
         </Reveal>

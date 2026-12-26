@@ -77,7 +77,7 @@ export default function HomePage() {
             alt="Equipo de Madison Sporting Club reunido en la cancha"
             priority
             desktopSizes="100vw"
-            mobileSizes="145vw"
+            mobileSizes="100vw"
             className="hero-img"
           />
         </div>
@@ -176,7 +176,7 @@ export default function HomePage() {
             mobileSrc={images.academiaMobile}
             alt="Entrenador de Madison SC reunido con sus jugadores en la cancha"
             desktopSizes="(max-width: 1000px) 100vw, 50vw"
-            mobileSizes="125vw"
+            mobileSizes="100vw"
           />
         </div>
         <div className="academy-content">
@@ -212,7 +212,7 @@ export default function HomePage() {
             mobileSrc={images.statementMobile}
             alt=""
             desktopSizes="100vw"
-            mobileSizes="125vw"
+            mobileSizes="100vw"
             className="statement-img"
           />
         </div>

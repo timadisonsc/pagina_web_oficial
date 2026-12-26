@@ -36,7 +36,7 @@ export function BoardSection() {
                   src={member.photo}
                   alt={member.alt}
                   fill
-                  quality={90}
+                  quality={80}
                   sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
                 />
               </div>

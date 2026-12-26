@@ -96,7 +96,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
               src={item.src}
               alt={item.alt}
               fill
-              quality={90}
+              quality={75}
               sizes="(max-width: 760px) 60vw, (max-width: 1000px) 38vw, 28vw"
             />
             <span className="gallery-caption">
@@ -152,7 +152,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
                   src={activeItem.src}
                   alt={activeItem.alt}
                   fill
-                  quality={95}
+                  quality={85}
                   sizes="(max-width: 760px) 96vw, 1100px"
                 />
               </div>
