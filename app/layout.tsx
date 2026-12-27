@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -80,6 +81,14 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${barlow.variable} ${dmSans.variable}`}>
       <body>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-K3L8NCJD"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <a className="skip-link" href="#contenido">
           Saltar al contenido
         </a>
@@ -87,6 +96,15 @@ export default function RootLayout({
         <main id="contenido">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-K3L8NCJD"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-datalayer" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        `}</Script>
       </body>
     </html>
   );
